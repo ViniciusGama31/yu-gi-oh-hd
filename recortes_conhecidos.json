@@ -1,0 +1,4094 @@
+[
+ {
+  "grupo": "build_deck",
+  "o_que": "row numbers drawn from the large font as sprites",
+  "offset": 11829248,
+  "bpp": 4,
+  "paleta": 11931776,
+  "retangulos": [
+   [
+    8,
+    24,
+    8,
+    12
+   ],
+   [
+    24,
+    60,
+    8,
+    12
+   ],
+   [
+    32,
+    60,
+    8,
+    12
+   ],
+   [
+    40,
+    48,
+    8,
+    12
+   ],
+   [
+    40,
+    60,
+    8,
+    12
+   ],
+   [
+    48,
+    36,
+    8,
+    12
+   ],
+   [
+    64,
+    48,
+    8,
+    12
+   ],
+   [
+    72,
+    48,
+    8,
+    12
+   ],
+   [
+    72,
+    60,
+    8,
+    12
+   ],
+   [
+    96,
+    0,
+    8,
+    12
+   ],
+   [
+    96,
+    48,
+    8,
+    12
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928064,
+  "retangulos": [
+   [
+    128,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928096,
+  "retangulos": [
+   [
+    144,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928128,
+  "retangulos": [
+   [
+    160,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928160,
+  "retangulos": [
+   [
+    176,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928192,
+  "retangulos": [
+   [
+    192,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928224,
+  "retangulos": [
+   [
+    208,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928256,
+  "retangulos": [
+   [
+    224,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928288,
+  "retangulos": [
+   [
+    240,
+    0,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928352,
+  "retangulos": [
+   [
+    144,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928384,
+  "retangulos": [
+   [
+    160,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928416,
+  "retangulos": [
+   [
+    176,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928544,
+  "retangulos": [
+   [
+    240,
+    16,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928608,
+  "retangulos": [
+   [
+    144,
+    32,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928640,
+  "retangulos": [
+   [
+    160,
+    32,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "monster type icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928672,
+  "retangulos": [
+   [
+    176,
+    32,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits in the count boxes, ATK/DEF marks",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928864,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ],
+   [
+    208,
+    88,
+    8,
+    8
+   ],
+   [
+    216,
+    88,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits, yellow",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928896,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits, blue",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928928,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits, green",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928960,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits, grey",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11928992,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "small digits, red",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929056,
+  "retangulos": [
+   [
+    128,
+    112,
+    8,
+    8
+   ],
+   [
+    136,
+    112,
+    8,
+    8
+   ],
+   [
+    144,
+    112,
+    8,
+    8
+   ],
+   [
+    152,
+    112,
+    8,
+    8
+   ],
+   [
+    160,
+    112,
+    8,
+    8
+   ],
+   [
+    168,
+    112,
+    8,
+    8
+   ],
+   [
+    176,
+    112,
+    8,
+    8
+   ],
+   [
+    184,
+    112,
+    8,
+    8
+   ],
+   [
+    192,
+    112,
+    8,
+    8
+   ],
+   [
+    200,
+    112,
+    8,
+    8
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929088,
+  "retangulos": [
+   [
+    160,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929120,
+  "retangulos": [
+   [
+    176,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929152,
+  "retangulos": [
+   [
+    192,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929184,
+  "retangulos": [
+   [
+    208,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929216,
+  "retangulos": [
+   [
+    224,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929248,
+  "retangulos": [
+   [
+    240,
+    64,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929280,
+  "retangulos": [
+   [
+    208,
+    112,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "sort order icon",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11929312,
+  "retangulos": [
+   [
+    240,
+    112,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "cursor bar",
+  "offset": 11894784,
+  "bpp": 4,
+  "paleta": 11927616,
+  "retangulos": [
+   [
+    0,
+    200,
+    63,
+    24
+   ],
+   [
+    0,
+    200,
+    64,
+    24
+   ],
+   [
+    8,
+    200,
+    56,
+    24
+   ],
+   [
+    40,
+    200,
+    24,
+    24
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "the screen background tile",
+  "offset": 11894784,
+  "bpp": 4,
+  "paleta": 11927680,
+  "retangulos": [
+   [
+    0,
+    224,
+    32,
+    32
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "attribute ball",
+  "offset": 17680384,
+  "bpp": 4,
+  "paleta": 17737248,
+  "retangulos": [
+   [
+    16,
+    128,
+    15,
+    15
+   ],
+   [
+    16,
+    128,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "build_deck",
+  "o_que": "attribute ball",
+  "offset": 17680384,
+  "bpp": 4,
+  "paleta": 17737280,
+  "retangulos": [
+   [
+    32,
+    128,
+    15,
+    15
+   ],
+   [
+    32,
+    128,
+    16,
+    16
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: floor tiles, band 2",
+  "offset": 12355584,
+  "bpp": 4,
+  "paleta": 12388128,
+  "retangulos": [
+   [
+    0,
+    52,
+    51,
+    51
+   ],
+   [
+    51,
+    52,
+    51,
+    51
+   ],
+   [
+    102,
+    52,
+    51,
+    51
+   ],
+   [
+    153,
+    52,
+    51,
+    51
+   ],
+   [
+    204,
+    52,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: floor tiles, band 3",
+  "offset": 12355584,
+  "bpp": 4,
+  "paleta": 12388160,
+  "retangulos": [
+   [
+    0,
+    104,
+    51,
+    51
+   ],
+   [
+    51,
+    104,
+    51,
+    51
+   ],
+   [
+    102,
+    104,
+    51,
+    51
+   ],
+   [
+    153,
+    104,
+    51,
+    51
+   ],
+   [
+    204,
+    104,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: floor tiles, band 4",
+  "offset": 12355584,
+  "bpp": 4,
+  "paleta": 12388192,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417312,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417344,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417376,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417408,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417600,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417632,
+  "retangulos": [
+   [
+    192,
+    128,
+    63,
+    47
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "normal field: the platform's sides and trim",
+  "offset": 12388352,
+  "bpp": 4,
+  "paleta": 12417664,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: floor tiles, band 2",
+  "offset": 12836864,
+  "bpp": 4,
+  "paleta": 12869408,
+  "retangulos": [
+   [
+    0,
+    52,
+    51,
+    51
+   ],
+   [
+    51,
+    52,
+    51,
+    51
+   ],
+   [
+    102,
+    52,
+    51,
+    51
+   ],
+   [
+    153,
+    52,
+    51,
+    51
+   ],
+   [
+    204,
+    52,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: floor tiles, band 3",
+  "offset": 12836864,
+  "bpp": 4,
+  "paleta": 12869440,
+  "retangulos": [
+   [
+    0,
+    104,
+    51,
+    51
+   ],
+   [
+    51,
+    104,
+    51,
+    51
+   ],
+   [
+    102,
+    104,
+    51,
+    51
+   ],
+   [
+    153,
+    104,
+    51,
+    51
+   ],
+   [
+    204,
+    104,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: floor tiles, band 4",
+  "offset": 12836864,
+  "bpp": 4,
+  "paleta": 12869472,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: floor tiles, band 5",
+  "offset": 12836864,
+  "bpp": 4,
+  "paleta": 12869504,
+  "retangulos": [
+   [
+    0,
+    208,
+    48,
+    45
+   ],
+   [
+    48,
+    208,
+    53,
+    45
+   ],
+   [
+    101,
+    208,
+    53,
+    45
+   ],
+   [
+    154,
+    208,
+    53,
+    45
+   ],
+   [
+    207,
+    208,
+    48,
+    45
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898592,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898624,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898656,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898688,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898880,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "forest field: the platform's sides and trim",
+  "offset": 12869632,
+  "bpp": 4,
+  "paleta": 12898944,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: floor tiles, band 5",
+  "offset": 13318144,
+  "bpp": 4,
+  "paleta": 13350784,
+  "retangulos": [
+   [
+    0,
+    208,
+    48,
+    45
+   ],
+   [
+    48,
+    208,
+    53,
+    45
+   ],
+   [
+    101,
+    208,
+    53,
+    45
+   ],
+   [
+    154,
+    208,
+    53,
+    45
+   ],
+   [
+    207,
+    208,
+    48,
+    45
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13379872,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13379904,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13379936,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13379968,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13380160,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13380192,
+  "retangulos": [
+   [
+    192,
+    128,
+    63,
+    47
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "wasteland field: the platform's sides and trim",
+  "offset": 13350912,
+  "bpp": 4,
+  "paleta": 13380224,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: floor tiles, band 2",
+  "offset": 13799424,
+  "bpp": 4,
+  "paleta": 13831968,
+  "retangulos": [
+   [
+    0,
+    52,
+    51,
+    51
+   ],
+   [
+    51,
+    52,
+    51,
+    51
+   ],
+   [
+    102,
+    52,
+    51,
+    51
+   ],
+   [
+    153,
+    52,
+    51,
+    51
+   ],
+   [
+    204,
+    52,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: floor tiles, band 3",
+  "offset": 13799424,
+  "bpp": 4,
+  "paleta": 13832000,
+  "retangulos": [
+   [
+    0,
+    104,
+    51,
+    51
+   ],
+   [
+    51,
+    104,
+    51,
+    51
+   ],
+   [
+    102,
+    104,
+    51,
+    51
+   ],
+   [
+    153,
+    104,
+    51,
+    51
+   ],
+   [
+    204,
+    104,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: floor tiles, band 4",
+  "offset": 13799424,
+  "bpp": 4,
+  "paleta": 13832032,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: floor tiles, band 5",
+  "offset": 13799424,
+  "bpp": 4,
+  "paleta": 13832064,
+  "retangulos": [
+   [
+    0,
+    208,
+    48,
+    45
+   ],
+   [
+    48,
+    208,
+    53,
+    45
+   ],
+   [
+    101,
+    208,
+    53,
+    45
+   ],
+   [
+    154,
+    208,
+    53,
+    45
+   ],
+   [
+    207,
+    208,
+    48,
+    45
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861152,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861184,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861216,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861248,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861440,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "mountain field: the platform's sides and trim",
+  "offset": 13832192,
+  "bpp": 4,
+  "paleta": 13861504,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: floor tiles, band 2",
+  "offset": 14280704,
+  "bpp": 4,
+  "paleta": 14313248,
+  "retangulos": [
+   [
+    0,
+    52,
+    51,
+    51
+   ],
+   [
+    51,
+    52,
+    51,
+    51
+   ],
+   [
+    102,
+    52,
+    51,
+    51
+   ],
+   [
+    153,
+    52,
+    51,
+    51
+   ],
+   [
+    204,
+    52,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: floor tiles, band 4",
+  "offset": 14280704,
+  "bpp": 4,
+  "paleta": 14313312,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342432,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342464,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342496,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342528,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342560,
+  "retangulos": [
+   [
+    128,
+    64,
+    64,
+    63
+   ],
+   [
+    128,
+    64,
+    127,
+    63
+   ],
+   [
+    192,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342656,
+  "retangulos": [
+   [
+    0,
+    128,
+    48,
+    20
+   ],
+   [
+    0,
+    128,
+    48,
+    95
+   ],
+   [
+    20,
+    128,
+    55,
+    20
+   ],
+   [
+    20,
+    148,
+    55,
+    56
+   ],
+   [
+    48,
+    128,
+    47,
+    20
+   ],
+   [
+    48,
+    128,
+    47,
+    95
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342720,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342752,
+  "retangulos": [
+   [
+    192,
+    128,
+    63,
+    47
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "meadow field: the platform's sides and trim",
+  "offset": 14313472,
+  "bpp": 4,
+  "paleta": 14342784,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: floor tiles, band 4",
+  "offset": 14761984,
+  "bpp": 4,
+  "paleta": 14794592,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14823712,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14823744,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14823776,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14823808,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14823936,
+  "retangulos": [
+   [
+    0,
+    128,
+    48,
+    20
+   ],
+   [
+    0,
+    128,
+    48,
+    95
+   ],
+   [
+    20,
+    128,
+    55,
+    20
+   ],
+   [
+    20,
+    148,
+    55,
+    56
+   ],
+   [
+    48,
+    128,
+    47,
+    20
+   ],
+   [
+    48,
+    128,
+    47,
+    95
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14824000,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14824032,
+  "retangulos": [
+   [
+    192,
+    128,
+    63,
+    47
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "sea field: the platform's sides and trim",
+  "offset": 14794752,
+  "bpp": 4,
+  "paleta": 14824064,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: floor tiles, band 2",
+  "offset": 15243264,
+  "bpp": 4,
+  "paleta": 15275808,
+  "retangulos": [
+   [
+    0,
+    52,
+    51,
+    51
+   ],
+   [
+    51,
+    52,
+    51,
+    51
+   ],
+   [
+    102,
+    52,
+    51,
+    51
+   ],
+   [
+    153,
+    52,
+    51,
+    51
+   ],
+   [
+    204,
+    52,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: floor tiles, band 4",
+  "offset": 15243264,
+  "bpp": 4,
+  "paleta": 15275872,
+  "retangulos": [
+   [
+    0,
+    156,
+    51,
+    51
+   ],
+   [
+    51,
+    156,
+    51,
+    51
+   ],
+   [
+    102,
+    156,
+    51,
+    51
+   ],
+   [
+    153,
+    156,
+    51,
+    51
+   ],
+   [
+    204,
+    156,
+    51,
+    51
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15304992,
+  "retangulos": [
+   [
+    0,
+    0,
+    64,
+    63
+   ],
+   [
+    0,
+    0,
+    127,
+    63
+   ],
+   [
+    64,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305024,
+  "retangulos": [
+   [
+    128,
+    0,
+    64,
+    63
+   ],
+   [
+    128,
+    0,
+    127,
+    63
+   ],
+   [
+    192,
+    0,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305056,
+  "retangulos": [
+   [
+    0,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305088,
+  "retangulos": [
+   [
+    64,
+    64,
+    63,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305216,
+  "retangulos": [
+   [
+    0,
+    128,
+    48,
+    20
+   ],
+   [
+    0,
+    128,
+    48,
+    95
+   ],
+   [
+    20,
+    128,
+    55,
+    20
+   ],
+   [
+    20,
+    148,
+    55,
+    56
+   ],
+   [
+    48,
+    128,
+    47,
+    20
+   ],
+   [
+    48,
+    128,
+    47,
+    95
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305280,
+  "retangulos": [
+   [
+    144,
+    128,
+    47,
+    63
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305312,
+  "retangulos": [
+   [
+    192,
+    128,
+    63,
+    47
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "dark field: the platform's sides and trim",
+  "offset": 15276032,
+  "bpp": 4,
+  "paleta": 15305344,
+  "retangulos": [
+   [
+    96,
+    192,
+    4,
+    15
+   ],
+   [
+    96,
+    192,
+    25,
+    5
+   ],
+   [
+    96,
+    192,
+    51,
+    5
+   ],
+   [
+    96,
+    202,
+    25,
+    5
+   ],
+   [
+    100,
+    192,
+    47,
+    5
+   ],
+   [
+    100,
+    197,
+    47,
+    5
+   ],
+   [
+    100,
+    202,
+    47,
+    5
+   ],
+   [
+    121,
+    192,
+    26,
+    5
+   ],
+   [
+    121,
+    202,
+    26,
+    5
+   ],
+   [
+    147,
+    192,
+    25,
+    5
+   ],
+   [
+    147,
+    197,
+    25,
+    5
+   ],
+   [
+    147,
+    202,
+    25,
+    5
+   ],
+   [
+    172,
+    192,
+    26,
+    5
+   ],
+   [
+    172,
+    192,
+    47,
+    5
+   ],
+   [
+    172,
+    192,
+    51,
+    5
+   ],
+   [
+    172,
+    197,
+    47,
+    5
+   ],
+   [
+    172,
+    202,
+    26,
+    5
+   ],
+   [
+    172,
+    202,
+    47,
+    5
+   ],
+   [
+    198,
+    192,
+    25,
+    5
+   ],
+   [
+    198,
+    202,
+    25,
+    5
+   ],
+   [
+    219,
+    192,
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (normal)",
+  "offset": 12005376,
+  "bpp": 8,
+  "paleta": 12071424,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (normal)",
+  "offset": 12005376,
+  "bpp": 8,
+  "paleta": 12072448,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (normal)",
+  "offset": 12005376,
+  "bpp": 8,
+  "paleta": 12073472,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (normal)",
+  "offset": 12005376,
+  "bpp": 8,
+  "paleta": 12073984,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (forest)",
+  "offset": 12486656,
+  "bpp": 8,
+  "paleta": 12552704,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (forest)",
+  "offset": 12486656,
+  "bpp": 8,
+  "paleta": 12553728,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (forest)",
+  "offset": 12486656,
+  "bpp": 8,
+  "paleta": 12554752,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (forest)",
+  "offset": 12486656,
+  "bpp": 8,
+  "paleta": 12555264,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (wasteland)",
+  "offset": 12967936,
+  "bpp": 8,
+  "paleta": 13033984,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (wasteland)",
+  "offset": 12967936,
+  "bpp": 8,
+  "paleta": 13035008,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (wasteland)",
+  "offset": 12967936,
+  "bpp": 8,
+  "paleta": 13036032,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (wasteland)",
+  "offset": 12967936,
+  "bpp": 8,
+  "paleta": 13036544,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (mountain)",
+  "offset": 13449216,
+  "bpp": 8,
+  "paleta": 13515264,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (mountain)",
+  "offset": 13449216,
+  "bpp": 8,
+  "paleta": 13516288,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (mountain)",
+  "offset": 13449216,
+  "bpp": 8,
+  "paleta": 13517312,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (mountain)",
+  "offset": 13449216,
+  "bpp": 8,
+  "paleta": 13517824,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (meadow)",
+  "offset": 13930496,
+  "bpp": 8,
+  "paleta": 13996544,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (meadow)",
+  "offset": 13930496,
+  "bpp": 8,
+  "paleta": 13997568,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (meadow)",
+  "offset": 13930496,
+  "bpp": 8,
+  "paleta": 13998592,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (meadow)",
+  "offset": 13930496,
+  "bpp": 8,
+  "paleta": 13999104,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (sea)",
+  "offset": 14411776,
+  "bpp": 8,
+  "paleta": 14477824,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (sea)",
+  "offset": 14411776,
+  "bpp": 8,
+  "paleta": 14478848,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (sea)",
+  "offset": 14411776,
+  "bpp": 8,
+  "paleta": 14479872,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (sea)",
+  "offset": 14411776,
+  "bpp": 8,
+  "paleta": 14480384,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, monster (dark)",
+  "offset": 14893056,
+  "bpp": 8,
+  "paleta": 14959104,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, trap (dark)",
+  "offset": 14893056,
+  "bpp": 8,
+  "paleta": 14960128,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, purple (dark)",
+  "offset": 14893056,
+  "bpp": 8,
+  "paleta": 14961152,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "hand card frame and back, orange (dark)",
+  "offset": 14893056,
+  "bpp": 8,
+  "paleta": 14961664,
+  "retangulos": [
+   [
+    0,
+    128,
+    52,
+    60
+   ],
+   [
+    58,
+    130,
+    48,
+    56
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "life points panel (your turn)",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11930048,
+  "retangulos": [
+   [
+    128,
+    128,
+    64,
+    40
+   ]
+  ]
+ },
+ {
+  "grupo": "duelo",
+  "o_que": "life points panel (opponent's turn)",
+  "offset": 11862016,
+  "bpp": 4,
+  "paleta": 11930080,
+  "retangulos": [
+   [
+    128,
+    128,
+    64,
+    40
+   ]
+  ]
+ }
+]

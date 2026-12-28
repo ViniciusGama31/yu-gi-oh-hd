@@ -1,0 +1,35 @@
+.emHD .filtro,.emHD .busca {display:none}
+.emHD #restaurarTodas {margin-left:auto}
+#central {max-width:1440px;margin:0 auto}
+#central h2,#central h3 {margin:0}
+#central p,#central small,#compararHD small {color:var(--fraco)}
+#central p {margin:4px 0 10px}
+.hrow {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.hrow .grow {flex:1;min-width:160px}
+.hbox {padding:16px;background:var(--painel);border:1px solid var(--linha);border-radius:12px;margin:12px 0}
+.hnums {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.hnums b {display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.hnums .hbox {margin:0}
+#central progress {display:block;width:100%;height:8px;accent-color:var(--destaque);margin-top:8px}
+.hgold {color:var(--destaque)}
+.hgreen {color:var(--ok)}
+#central .b:hover,#compararHD .b:hover {border-color:var(--destaque)}
+.hgrid {display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.hgrid .item {color:inherit;text-align:left;padding:0;min-width:0;font:inherit}
+.hgrid .item .mini {height:180px;width:100%}
+.hgrid .item img {image-rendering:auto}
+.hgrid .info {width:100%}
+.hgrid .nome {font-size:14px;margin-bottom:5px}
+.hgrid .item:hover {border-color:var(--destaque)}
+.hcols {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstage {position:relative;aspect-ratio:1.12;overflow:hidden;background:repeating-conic-gradient(#292e39 0 25%,#212631 0 50%) 0 0/18px 18px; margin:8px 0;border-radius:6px}
+.hstage img {position:absolute;width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom,1));transform-origin:var(--foco,center)}
+.hstage .pixel {image-rendering:pixelated}
+.hstage .mask {position:absolute;inset:0;clip-path:inset(0 0 0 var(--corte,50%))}
+#compararHD input {accent-color:var(--destaque)}
+#compararHD .hstage.wide {aspect-ratio:2.4}
+#compararHD .cab {position:sticky;top:0;background:var(--painel);z-index:1}
+#compararHD .corpo {overflow-wrap:anywhere}
+#central .log {word-break:break-word;padding:10px;border-bottom:1px solid var(--linha)}
+#central .log small {margin-right:10px}
+@media(max-width:700px){.hcols{grid-template-columns:1fr}.hstage{aspect-ratio:1.8}#compararHD .hstage.wide{aspect-ratio:1.25}}

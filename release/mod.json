@@ -1,0 +1,64 @@
+{
+  "id": "yu-gi-oh-hd",
+  "name": "Yu-Gi-Oh HD",
+  "version": "1.0",
+  "author": "PauloH-Gudang",
+  "description": "Remasterização HD de Forbidden Memories com cartas, personagens, cenários, menus e animações 2D. Para a edição americana SLUS-01411. Revisão 502.",
+  "enabled": true,
+  "textures": "textures",
+  "library": "yu-gi-oh-hd",
+  "settings": [
+    {
+      "key": "reserva",
+      "label": "Reserva interna",
+      "type": "bool",
+      "default": 0,
+      "description": "Mantenha esta opção desligada."
+    },
+    {
+      "key": "full_bleed",
+      "label": "ATK e defesa em HD",
+      "type": "bool",
+      "default": 1,
+      "description": "Usa letras e números HD na moldura original dos monstros."
+    }
+  ],
+  "card_layout": {
+    "frame_styles": {
+      "gold": {
+        "full_bleed": false,
+        "hand_color": "gold",
+        "atk_label": {
+          "image": "textures/estatisticas/ATK.png",
+          "x": 73,
+          "y": 158,
+          "width": 22,
+          "height": 10
+        },
+        "dfd_label": {
+          "image": "textures/estatisticas/DFD.png",
+          "x": 73,
+          "y": 172,
+          "width": 22,
+          "height": 10
+        }
+      }
+    },
+    "frame_for": [
+      {
+        "class": "monster",
+        "style": "gold"
+      },
+      {
+        "class": "effect_monster",
+        "style": "gold"
+      }
+    ],
+    "digits": {
+      "image": "textures/estatisticas/digitos.png",
+      "width": 6,
+      "height": 12,
+      "step": 6
+    }
+  }
+}

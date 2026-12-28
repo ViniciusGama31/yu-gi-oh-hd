@@ -1,0 +1,75 @@
+SPRITES DO WA_MRG - extrator completo + montador automatico
+============================================================
+
+1) Dois cliques em extrair.bat
+   Ele acha o .bin do jogo na pasta game\ do projeto, le o WA_MRG.MRG de
+   dentro (sem mudar nada no disco) e varre todos os lugares onde o jogo
+   carrega imagens: as 722 cartas (arte, faixas, miniatura), os retratos,
+   todas as telas (boot, historia, campanha, Free Duel, nome, senha, opcoes,
+   game over, resultados, Build Deck, Library), os 7 campos de duelo, o
+   mapa, os 65 efeitos de duelista e as cenas da historia.
+
+   pecas_do_disco\  (antes em inteiras\sheets e inteiras\scenes) as folhas como estao
+                no disco, separadas em camadas. E o quebra-cabeca: so use
+                se a imagem que voce quer nao estiver pronta em inteiras\.
+   inteiras\    so imagens prontas: cartas, retratos, montadas, animadas,
+                cenas. (antes: cada imagem completa, ja com a paleta certa.
+                As telas o jogo guarda em colunas de 64 palavras e le cada
+                pedaco de um jeito (8 ou 4 bits, paletas diferentes). O
+                extrator junta as colunas e separa em CAMADAS:
+                  inteiras\sheets\password\a\camada_01_8b_pfb8800.png
+                cada camada so com os pedacos que o jogo le daquele jeito
+                (o resto fica transparente). Juntando as camadas, a tela
+                inteira; uma imagem que cruza duas colunas sai inteira.
+   inteiras\montadas\   AS IMAGENS MONTADAS COMO O JOGO MONTA, sem abrir o
+                jogo: cada tela tem um "banco de exibicao" no disco dizendo,
+                para cada objeto (botao, moldura, cursor, painel...), quais
+                pedacos da folha ele usa e onde poe cada um (e se espelha).
+                O extrator le esses bancos e monta cada quadro de cada
+                objeto inteiro:  banco_<setor>_oNN_vNN_aNN_qNN.png
+                (o = objeto, v = variante, a = animacao, q = quadro)
+                Edite e salve: cada pedaco volta para o lugar dele na folha.
+                (So os pedacos que voce mexeu: um lado espelhado que usa o
+                mesmo pedaco nao apaga o outro.)
+   inteiras\animadas\   cada ANIMACAO de cada objeto numa folha so: os quadros
+                lado a lado, alinhados pelo mesmo ponto do objeto
+                (banco_<setor>_oNN_vNN_aNN_<N>quadros.png). Edite a folha:
+                cada quadro volta para os pedacos dele.
+   inteiras\cenas\      as cenas da historia montadas inteiras (o jogo as monta
+                com o banco que fica no executavel): mX-NN_fundo.png,
+                _figura1.png e _figura2.png (as figuras que ficam por cima).
+   recortadas\  uma pasta por imagem inteira, com cada sprite separado
+                (nome: numero_xX_yY_LARGxALT = de onde ele saiu)
+
+1b) TELAS MONTADAS (jogando):
+   No jogo, Mods > Inspetor de texturas > opcoes, ligue
+   "Captura automatica de cada tela nova". Jogue normalmente: cada tela
+   nova que ficar parada meio segundo e gravada sozinha (como o TRIANGULO)
+   em mod-data\inspetor-texturas\auto_NNNN\. Ele lembra o que ja gravou,
+   entao nao repete telas de uma sessao para outra.
+   Com o montar.bat aberto, cada captura aparece em
+   telas\auto_NNNN\ (TELA_COMPLETA.png e CAMADA_01, 02...).
+   (capturar.bat tenta fazer isso sozinho, sem voce jogar.)
+
+2) Dois cliques em montar.bat e deixe a janela aberta.
+   Edite e salve qualquer arquivo de inteiras\ ou recortadas\.
+   Abre duas janelas: uma para inteiras\/recortadas\ e outra para as telas
+   capturadas, que ficam em telas\tela_<tela>_NN\ (TELA_COMPLETA.png e
+   CAMADA_01, 02... como no extrator anterior). Edite e salve: cada pixel
+   volta para o sprite de onde veio e e instalado.
+   Ele monta a textura sozinho em textures\, separando a camada de volta
+   nas colunas que o jogo carrega (so as colunas que voce mudou) (e copia para
+   build\preview\mods\yu-gi-oh-hd se a pasta build\preview\mods existir).
+
+   - Pode editar a inteira, os recortes, ou os dois: ele junta.
+   - Pode editar maior (2x, 4x...): mantenha a proporcao. O que voce nao
+     mexeu e so ampliado, pixel por pixel, sem mudar nenhuma cor.
+   - Nao mude o tamanho do recorte (so a escala): ele volta exatamente para
+     o retangulo de onde saiu.
+   - Transparente (alfa < 128) fica transparente no jogo.
+   - Voltou ao original? Sai do pacote.
+
+3) No jogo, ative o mod "Sprites do WA_MRG" e entre na tela.
+
+Rodar o extrair.bat de novo nao apaga o que voce ja editou
+(extrair.bat --refazer apaga).

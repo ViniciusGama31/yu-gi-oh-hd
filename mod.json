@@ -1,0 +1,71 @@
+{
+  "id": "yu-gi-oh-hd",
+  "name": "Yu-Gi-Oh HD",
+  "version": "1.0",
+  "author": "PauloH-Gudang",
+  "description": "Todas as imagens do WA_MRG.MRG para editar: extrair.bat tira tudo do disco (inteiras e recortadas), montar.bat monta a textura a cada edicao. Os personagens da conversa que voce editou sao desenhados com a imagem inteira (personagens_hd.c).",
+  "enabled": true,
+  "textures": "textures",
+  "library": "yu-gi-oh-hd",
+  "settings": [
+    {
+      "key": "reserva",
+      "label": "(interno, deixe desligado)",
+      "type": "bool",
+      "default": 0,
+      "description": "So existe para o pacote carregar mesmo antes de voce editar alguma imagem."
+    },
+    {
+      "key": "abertura",
+      "label": "Abertura: usar o meu video",
+      "type": "bool",
+      "default": 1,
+      "description": "Toca textures\\videos\\MOVIE.mp4 (preparado pelo montar.bat) no lugar da abertura do disco. START pula."
+    },
+    {
+      "key": "full_bleed",
+      "label": "ATK e defesa em HD",
+      "type": "bool",
+      "default": 1,
+      "description": "Usa letras e números HD na moldura original dos monstros."
+    }
+  ],
+  "card_layout": {
+    "frame_styles": {
+      "gold": {
+        "full_bleed": false,
+        "hand_color": "gold",
+        "atk_label": {
+          "image": "textures/estatisticas/ATK.png",
+          "x": 73,
+          "y": 158,
+          "width": 22,
+          "height": 10
+        },
+        "dfd_label": {
+          "image": "textures/estatisticas/DFD.png",
+          "x": 73,
+          "y": 172,
+          "width": 22,
+          "height": 10
+        }
+      }
+    },
+    "frame_for": [
+      {
+        "class": "monster",
+        "style": "gold"
+      },
+      {
+        "class": "effect_monster",
+        "style": "gold"
+      }
+    ],
+    "digits": {
+      "image": "textures/estatisticas/digitos.png",
+      "width": 6,
+      "height": 12,
+      "step": 6
+    }
+  }
+}

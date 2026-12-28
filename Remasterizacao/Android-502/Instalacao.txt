@@ -1,0 +1,30 @@
+Yu-Gi-Oh HD • Revisão 502 para Android ARM64
+Créditos do mod original — PauloH-Gudang
+
+Pacote preparado para YFM Re-Decomp v0.3.1-preview.4 (Android ARM64).
+Use a edição americana SLUS-01411 do jogo. O disco não está incluído.
+
+1. Salve o ZIP no celular e mantenha-o compactado. Reserve cerca de 2,5 GB
+   livres depois do download para o arquivo temporário e a instalação.
+2. Se uma cópia de Yu-Gi-Oh HD estiver ativa, desative-a no menu de mods,
+   aplique a mudança e reinicie. Faça backup de edições próprias antes
+   de substituir um mod instalado.
+3. No jogo, entre em Game > Mods > Import mod… e escolha
+   Yu-Gi-Oh-HD-Rev502-Android-arm64.zip. Confirme a importação do mod
+   de código se reconhecer a origem do arquivo.
+4. Ative Yu-Gi-Oh HD, mantenha Reserva interna desligada e escolha
+   Apply & restart. Se o jogo pedir que abra novamente, faça isso.
+5. Em Video > Resolution, comece com Internal 2x. Ative HD text.
+   No Android, o modo HD depende do suporte a OpenGL ES 3.
+
+Para conferir, abra um duelo e use Triângulo na mão. Observe a frente
+e o verso da carta. Se outro pacote também trocar as mesmas texturas,
+teste primeiro com apenas Yu-Gi-Oh HD e a tradução.
+
+O ZIP contém todas as 3.145 imagens de jogo da revisão 502, incluindo
+o Skull Knight, Seto, as molduras personalizadas e o verso corrigido.
+As matrizes de arquivo da edição completa ficam fora da instalação.
+
+A v0.3.0 e a v0.3.1-preview.1 limitam cada importação a 512 MiB
+descompactados. Para este ZIP, use a versão Android indicada acima.
+O aplicativo e os dados de progresso não fazem parte deste pacote.
