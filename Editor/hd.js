@@ -7,6 +7,8 @@ const caixaHD=document.createElement('dialog');
 caixaHD.id='compararHD';
 document.body.append(caixaHD);
 const escHD=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+// rel é a chave compartilhada com os registros de hd.py. Os nomes curtos da galeria
+// podem se repetir entre pastas e não identificam uma versão.
 const regHD=i=>biblioteca.itens[i.rel]||{};
 const urlHD=(i,t='hd',n=0)=>'/hd.png?rel='+encodeURIComponent(i.rel)+'&tipo='+t+'&index='+n;
 const btnHD=(texto,acao,prim=false)=>`<button class="b ${prim?'prim':''}" data-hd="${acao}">${escHD(texto)}</button>`;
@@ -26,6 +28,8 @@ function hdSelo(i){
   const txt=d.protegida?'Manual protegida':d.status==='Refazer'?'Refazer':i.instalada?'HD instalada':d.status||(i.editada?'Editada':'');
   return txt?`<span class="selo ed">${escHD(txt)}</span>`:'';
 }
+// A página é recomposta a partir dos itens do editor e do histórico de revisão.
+// Conserve fora do HTML os filtros que devem sobreviver à atualização do painel.
 function hdDesenhar(){
   const s=biblioteca;
   const abas=['Visão geral','Lotes','Galeria','Pendências','Histórico'];
@@ -76,6 +80,7 @@ function hdDesenhar(){
     for(const id of ['hbusca','hcat','hlote','hfiltro']) $(id).oninput=filtrar;
     galeriaHD();
   }
+  // Delegue os cliques ao contêiner porque os botões da grade são recriados ao filtrar.
   $('central').onclick=async e=>{
     const codigo=e.target.closest('[data-hd]')?.dataset.hd;
     if(!codigo)return;
@@ -95,6 +100,8 @@ function hdDesenhar(){
     await acaoHD({acao:a,lote:l,categoria:cats[k]},e.target.textContent);
   };
 }
+// O limite vale para a renderização. Conte os resultados de todos os filtros antes de
+// recortar a página para que o botão de expansão não esconda itens.
 function galeriaHD(){
   const ordem=biblioteca.lotes[loteHD]?.itens;
   const rows=itens.filter(i=>{
@@ -114,6 +121,8 @@ function galeriaHD(){
   }).join('')||'<p>Nenhuma textura nesta seleção.</p>';
   $('hmais').innerHTML=rows.length>limiteHD?btnHD('Mostrar mais','mais'):'';
 }
+// O servidor pode remontar várias camadas no mesmo pedido. Bloqueie novos cliques até a
+// resposta e recarregue o estado persistido antes de mostrar o próximo resultado.
 async function acaoHD(p,label){
   const alvo=p.rel||p.categoria||(p.lote?'lote '+p.lote:'todas as texturas');
   if(!confirm(label+' — '+alvo+'?'+(p.acao==='validar'&&biblioteca.auto?' O lote será instalado agora.':'')+(p.acao==='instalar'?' Edições protegidas têm prioridade.':'')))return;
@@ -140,6 +149,8 @@ function compararHD(i){
     ${(d.manuais||[]).map((v,k)=>btnHD('Recuperar manual '+(k+1),'recuperar:'+k)).join('')}</div></div>`;
   caixaHD.querySelector('.x').onclick=()=>caixaHD.close();
   caixaHD.style.setProperty('--zoom','1');caixaHD.style.setProperty('--corte','50%');
+  // Os controles escrevem as variáveis lidas por .hstage em hd.css. Zoom e corte afetam
+  // apenas a comparação visual, sem alterar as versões arquivadas.
   $('hzoom').oninput=e=>caixaHD.style.setProperty('--zoom',e.target.value);
   if($('hcorte'))$('hcorte').oninput=e=>caixaHD.style.setProperty('--corte',e.target.value+'%');
   for(const el of caixaHD.querySelectorAll('.hstage'))el.onpointermove=e=>{

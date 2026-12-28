@@ -29,6 +29,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 import comum
 REPO = comum.REPO
 CAPTURAS = os.path.join(AQUI, "capturas")
+# As ferramentas do port são dependências de leitura. Evite criar arquivos de bytecode na
+# árvore do jogo ao importar o controle usado nas capturas.
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(REPO, "tools", "pc"))
 
@@ -63,6 +65,8 @@ def main() -> int:
     if not os.path.isfile(os.path.join(insp, "mod.json")):
         sys.exit("Falta o mod inspetor-texturas em mods\\.")
 
+    # Apenas _jogo é descartável. Copie o inspetor para uma sessão isolada e mantenha o destino
+    # das capturas que já foram aprovadas fora dessa árvore temporária.
     trabalho = os.path.join(CAPTURAS, "_jogo")
     if os.path.isdir(trabalho):
         shutil.rmtree(trabalho, ignore_errors=True)
@@ -79,6 +83,8 @@ def main() -> int:
     total = 0
     t0 = time.time()
 
+    # Só mova as telas concluídas durante esta visita. Uma pasta sem lista.txt ainda pode estar
+    # sendo gravada pelo inspetor.
     def guardar(rotulo: str, antes: set[str]) -> int:
         nonlocal total
         feitas = novas(dados, antes)
@@ -95,6 +101,8 @@ def main() -> int:
               timeout=120) as jogo:
         jogo.step(240)
 
+        # Deixe o jogo avançar depois de cada transição. O inspetor precisa observar a tela estável
+        # antes de concluir a captura, mesmo que a navegação já tenha terminado.
         def visitar(rotulo, entrar, mexer=True):
             antes = set(os.listdir(dados)) if os.path.isdir(dados) else set()
             try:
@@ -112,6 +120,8 @@ def main() -> int:
         for alvo in alvos:
             visitar(alvo, lambda alvo=alvo: jogo.goto(alvo))
         for op in duelos:
+            # Os duelos usam a sequência própria de entrada em campo. O passeio pelos menus interferiria
+            # nas ações de cartas, por isso esta visita desativa o envio das teclas genéricas.
             def duelo(op=op):
                 jogo.goto("duel", opponent=op)
                 jogo.step(60)

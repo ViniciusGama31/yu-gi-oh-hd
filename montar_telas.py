@@ -40,6 +40,8 @@ ampliar=1
 """
 
 
+# O arquivo de preferências é local. Os valores são strings, inclusive os interruptores
+# que o vigia compara com o texto '0'.
 def config():
     if not os.path.exists(CONFIG):
         with open(CONFIG, "w", encoding="utf-8") as f:
@@ -99,6 +101,8 @@ def ampliar(origem, destino, n):
     shutil.copyfile(origem, destino)
 
 
+# O inspetor fornece a geometria que identifica a textura no port. As entradas deste fluxo
+# ficam sem fonte para que Montador.gravar() as preserve ao regenerar o manifesto.
 def instalar(entrada, imagem, qualquer_paleta):
     entrada = dict(entrada)
     if qualquer_paleta:
@@ -134,6 +138,8 @@ def instalar(entrada, imagem, qualquer_paleta):
 import zlib
 
 
+# A rotina de leitura e gravar_png trabalham com pixels RGBA em ordem de varredura.
+# Um formato sem suporte deve ser tratado antes da comparação com a página original.
 def ler_png(caminho):
     """(largura, altura, lista de (r,g,b,a))."""
     try:
@@ -211,11 +217,15 @@ def instalar_pagina(entrada, original, editada, qualquer_paleta):
     def ed(x, y):   # o pixel da editada no texel x, y da original
         return pe[min(he - 1, int((y + 0.5) * sy)) * we + min(we - 1, int((x + 0.5) * sx))]
 
+    # Ignore a cor invisível e desvios pequenos de quantização. Falsas diferenças fariam o
+    # instalador incluir blocos que a edição pretendia manter sob controle do jogo.
     def igual(a, b):
         if a[3] < 128 and b[3] < 128:
             return True
         return a[3] >= 128 and b[3] >= 128 and all(abs(a[i] - b[i]) <= 4 for i in range(3))
 
+    # A comparação usa a grade da página original, mesmo que a cópia do editor esteja ampliada.
+    # Cada bloco marcado contribuirá para os retângulos de substituição.
     T = 8
     tx, ty = (wo + T - 1) // T, (ho + T - 1) // T
     mudou = [[False] * tx for _ in range(ty)]
@@ -296,6 +306,8 @@ def alinhar(po, wo, ho, pe, we, he):
     editada. Compara as cores onde a original e opaca. Devolve (s, dx, dy,
     erro_identidade, erro_melhor)."""
     import random
+    # Amostre sempre os mesmos pixels opacos para que uma segunda gravação da mesma imagem
+    # não mude a estimativa de posição entre execuções.
     rnd = random.Random(1)
     opacos = [(x, y) for y in range(0, ho, 2) for x in range(0, wo, 2) if po[y * wo + x][3] >= 128]
     if not opacos:
@@ -350,6 +362,8 @@ def alinhar(po, wo, ho, pe, we, he):
     return melhor[1], melhor[2], melhor[3], ident, melhor[0]
 
 
+# O mapa do inspetor liga a tela composta aos sprites de origem. Reaplique as mudanças na
+# cópia de cada sprite para conservar as edições anteriores fora da região visível.
 def aplicar_tela(pasta, destino, editada, qualquer_paleta, vigiando, png="tela_completa.png", mapa="tela_mapa.bin"):
     """A tela inteira editada -> cada sprite: pelo tela_mapa.bin, cada pixel
     mudado vai para o texel do sprite que o desenhou; os sprites mudados sao
@@ -528,6 +542,8 @@ def main():
     telas_vistas = set()
     vigiando = {}   # caminho em editando -> (entrada, mtime)
 
+    # Registre a cópia editável e sua data após prepará-la. O laço do vigia usa essa referência
+    # para distinguir a criação da cópia de uma gravação posterior pelo usuário.
     def preparar(pasta, rotulo, destino, abrir_ja):
         """Copia o sprite (e a pagina) de uma extracao para `destino` e vigia."""
         man = os.path.join(pasta, "manifest.json")
@@ -639,6 +655,8 @@ def main():
                     print(f"[{nome}] {n} textura(s) da tela prontas para editar em:\n  {destino}")
                     if False:
                         os.startfile(destino)
+            # Aplicar uma tela pode registrar outras cópias durante a iteração. A lista fixa deixa os
+            # itens novos para a próxima passagem, sem invalidar o iterador do dicionário.
             for copia, (entrada, mt) in list(vigiando.items()):
                 try:
                     agora = os.path.getmtime(copia)

@@ -1,4 +1,5 @@
 @echo off
+rem Inicie pelo diretorio do editor para localizar servidor.py e as ferramentas Python disponiveis.
 title Editor de Texturas
 cd /d "%~dp0"
 set PY=python

@@ -31,6 +31,8 @@ TEXTURAS = os.path.join(MOD, "textures")
 DADOS = os.path.join(TEXTURAS, "_editor")
 BACKUP = os.path.join(DADOS, "versao_do_mod")
 PORTA = 8765
+# ThreadingHTTPServer atende várias requisições ao mesmo tempo. A trava coordena as alterações
+# desta instância, mas outro processo executando montar.py não participa desse bloqueio.
 TRAVA = threading.Lock()
 
 
@@ -49,6 +51,8 @@ import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
 sys.path.insert(0, MOD)
+# Os dois modos usam as mesmas rotas. O criador remonta o pacote a partir da extração completa.
+# O jogador edita os arquivos já presentes no pacote usando os mapas que o acompanham.
 CRIADOR = os.path.isfile(os.path.join(MOD, "indice.json")) and os.path.isfile(os.path.join(MOD, "montar.py"))
 if CRIADOR:
     import comum  # noqa: E402
@@ -105,6 +109,8 @@ def capturar(fn, *a):
 
 
 # ===================================================================== modo CRIADOR (com a extracao)
+# Ponte entre a API do navegador e o índice do criador. A lista de recursos editáveis combina
+# montagens com as cartas e retratos visíveis, deixando as folhas internas fora da galeria.
 class Criador:
     nome = "criador"
     rotulo_original = "Original do jogo"
@@ -157,6 +163,8 @@ class Criador:
         arq = os.path.join(comum.ORIGINAIS, *rel.split("/")) if qual == "original" else self.caminho(rel)
         return open(arq, "rb").read() if os.path.isfile(arq) else None
 
+    # O destino depende da forma de desenho. As peças inteiras têm geometria própria e as demais
+    # imagens precisam voltar à grade ou respeitar a proporção da pose. hd.manual guarda a edição.
     def enviar(self, rel, dados):
         reg = self.registros().get(rel)
         if not reg:
@@ -181,6 +189,8 @@ class Criador:
 
 
 # ===================================================================== modo JOGADOR (so o pacote)
+# Este caminho existe também no pacote de jogador, que pode vir sem montar.py. Ao ajustar a
+# migração de nomes, confira a função homônima da montagem e os caminhos de restauração.
 def renomear_pontos(texturas: str) -> int:
     """Todo arquivo ou pasta dentro de textures com nome comecando com ponto perde o ponto (o jogo novo pula os com
     ponto). So renomeia: o conteudo, editado ou nao, fica igual. 
@@ -262,6 +272,8 @@ def renomear_pontos(texturas: str) -> int:
     return n
 
 
+# No pacote instalado, a referência de restauração é a versão recebida do mod. Uma montagem
+# pode ocupar várias colunas e compartilhar cada uma delas com outras imagens.
 class Jogador:
     nome = "jogador"
     rotulo_original = "Versao do mod"
@@ -308,6 +320,8 @@ class Jogador:
     def arq(self, rel_pacote, backup=False):
         return os.path.join(BACKUP if backup else TEXTURAS, *rel_pacote.split("/"))
 
+    # Guarde a primeira versão antes de alterar a coluna. Sobrescrever a cópia em toda gravação
+    # faria o comando de restauração retornar somente à edição anterior.
     def guardar_versao(self, rel_pacote):
         """A primeira vez que um arquivo do pacote muda, a versao que veio com o mod fica guardada."""
         b = self.arq(rel_pacote, True)
@@ -333,6 +347,8 @@ class Jogador:
             folha.paste(im, (col["x"] * s, 0))
         return folha, s, cols
 
+    # As coordenadas do mapa estão em escala original. Use a mesma escala em todas as colunas
+    # para não deslocar emendas depois que uma edição aumentar a resolução da folha.
     def gravar_folha(self, cam, folha, s, cols):
         info = self.mapa["camadas"][cam]
         for col in cols:
@@ -348,6 +364,8 @@ class Jogador:
         c = os.path.join(DADOS, "donos", item["dono"])
         return np.asarray(Image.open(c)).astype(np.int32) if os.path.isfile(c) else None
 
+    # Nesta direção o editor reúne os recortes para exibição. Em aplicar(), os mesmos campos
+    # voltam a apontar para a área correta da folha, inclusive nas partes espelhadas.
     def compor(self, item, backup=False):
         """A imagem como aparece no jogo, montada com as pecas do pacote."""
         folhas = {}
@@ -377,6 +395,8 @@ class Jogador:
         """As pecas da imagem nova de volta nas folhas do pacote (so os pixels que cada peca mostra)."""
         E = max(1, im.width // item["w"])
         dono = self.dono(item)
+        # Agrupe as escritas por camada. Se dois pedaços vierem da mesma folha, o segundo deve
+        # receber a versão que já contém a mudança do primeiro.
         folhas = {}
         for p in item["partes"]:
             if p["camada"] not in folhas:
@@ -534,6 +554,8 @@ def instalar_video():
     return log
 
 
+# O navegador envia o vídeo bruto. A troca do MP4 precede a conversão para os dois fluxos de
+# texto, portanto verifique também o resultado da conversão ao diagnosticar falhas.
 def enviar_video(dados):
     if not videos:
         return {"ok": False, "msg": "Falta o videos.py ao lado do editor."}
@@ -587,12 +609,16 @@ class Pedido(BaseHTTPRequestHandler):
     def json(self, obj, codigo=200):
         self.responder(codigo, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
 
+    # Esta etapa rejeita formas de caminho externas. As operações específicas ainda precisam
+    # confrontar o nome do recurso com o catálogo do modo ativo.
     def rel(self, q):
         rel = q.get("rel", [""])[0]
         if not rel or ".." in rel or rel.startswith(("/", "\\")) or ":" in rel:
             return None
         return rel
 
+    # O navegador pode pedir só um trecho ao mover a barra do vídeo. Os limites de Range são
+    # inclusivos e a resposta parcial precisa anunciar o tamanho exato desse trecho.
     def arquivo_video(self, arq):
         tam = os.path.getsize(arq)
         ini, fim = 0, tam - 1
@@ -628,6 +654,8 @@ class Pedido(BaseHTTPRequestHandler):
         if u.path in ("/", "/index.html"):
             with open(os.path.join(EDITOR, "editor.html"), "rb") as f:
                 pagina = f.read()
+            # Injete os recursos de revisão somente no modo criador. A interface base funciona com um
+            # pacote que contém apenas o índice reduzido e as texturas do jogador.
             if CRIADOR:
                 pagina = pagina.replace(b"</head>", b'<link rel="stylesheet" href="/hd.css"></head>')
                 pagina = pagina.replace(b"</body>", b'<script src="/hd.js"></script></body>')
@@ -696,6 +724,8 @@ class Pedido(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         dados = self.rfile.read(n) if n else b""
         try:
+            # A leitura do corpo termina antes da seção crítica. Mantenha a preparação, gravação e
+            # remontagem de uma mesma operação de escrita juntas sob a trava.
             with TRAVA:
                 if u.path == "/api/hd":
                     if not CRIADOR or self.headers.get("X-Editor") != "hd":
@@ -732,6 +762,8 @@ def main():
     print("Carregando...")
     m = modo()
     print(f"Modo: {'criador (com a extracao do disco)' if m.nome == 'criador' else 'jogador (so o pacote)'}")
+    # O serviço manipula arquivos da máquina do usuário. A interface é local e usa as rotas
+    # relativas do mesmo servidor para imagens, vídeo e comandos.
     srv = ThreadingHTTPServer(("127.0.0.1", PORTA), Pedido)
     url = f"http://127.0.0.1:{PORTA}/"
     print(f"Editor aberto em {url}  (feche esta janela para sair)")

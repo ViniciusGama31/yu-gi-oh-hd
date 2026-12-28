@@ -1,4 +1,5 @@
 @echo off
+rem Passe os argumentos ao extrator. A opcao --refazer pode substituir edicoes existentes.
 title extrair
 cd /d "%~dp0"
 set PY=python

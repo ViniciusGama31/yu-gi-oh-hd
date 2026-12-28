@@ -187,6 +187,8 @@ let itens = [], aba = null, atual = null, enviado = null, listaAtual = [];
 const $ = (id) => document.getElementById(id);
 const janela = $("janela");
 
+// A versão na URL muda quando o arquivo é gravado. Isso invalida a miniatura antiga
+// sem exigir que o usuário force a atualização da página.
 function urlImg(rel, qual, v) { return `/img?rel=${encodeURIComponent(rel)}&qual=${qual}&v=${v || 0}`; }
 function nomeCurto(rel) { return rel.split("/").pop().replace(/\.png$/, ""); }
 function grupo(rel) { const p = rel.split("/"); return p.slice(0, -1).join(" / ").replace(/^montadas \/ /, ""); }
@@ -202,6 +204,8 @@ async function lerModo() {
   } catch (e) {}
 }
 
+// Carregue a lista principal também no modo jogador. O módulo de revisão HD é opcional
+// e complementa essa lista quando as ferramentas do criador estão disponíveis.
 async function carregar() {
   const r = await fetch("/api/lista");
   itens = await r.json();
@@ -344,6 +348,8 @@ async function desenharVideo() {
 
 function msg(tipo, texto) { const m = $("jMsg"); m.className = "msg " + tipo; m.textContent = texto; }
 
+// Trocar de item descarta o envio pendente. Use a lista filtrada na navegação para que
+// os botões anterior e próximo sigam a mesma ordem da galeria.
 function abrir(i) {
   atual = i; enviado = null;
   $("jNome").textContent = i.rel;
@@ -364,6 +370,8 @@ function abrir(i) {
   if (!janela.open) janela.showModal();
 }
 
+// Mostre o arquivo no navegador antes do envio. O encaixe depende de como o renderizador
+// usa a imagem e o servidor volta a verificar a geometria ao aplicar.
 function receber(arq) {
   if (!arq || !atual) return;
   const leitor = new FileReader();
@@ -399,6 +407,8 @@ function receber(arq) {
 
 // ---------------------------------------------------------------- a janela de encaixe
 const encaixe = $("encaixe");
+// O encaixe mantém a escala final separada da escala da arte sobre a tela de destino.
+// A prévia e a exportação devem usar a mesma origem para preservar o alinhamento.
 const enc = { img: null, ref: null, e: 1, s: 1, x: 0, y: 0, W: 0, H: 0 };
 
 function caixaVisivel(img, w, h) {
@@ -510,6 +520,8 @@ zona.ondragover = (e) => { e.preventDefault(); zona.classList.add("sobre"); };
 zona.ondragleave = () => zona.classList.remove("sobre");
 zona.ondrop = (e) => { e.preventDefault(); zona.classList.remove("sobre"); receber(e.dataTransfer.files[0]); };
 
+// Somente esta confirmação envia a edição de imagem. A resposta contém a escala aplicada e
+// os avisos produzidos no servidor. Atualize o item pelo caminho após recarregar o catálogo.
 $("aplicar").onclick = async () => {
   if (!enviado || !atual) return;
   $("aplicar").disabled = true; msg("aviso", "Aplicando...");

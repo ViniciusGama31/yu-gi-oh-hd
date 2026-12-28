@@ -1,9 +1,13 @@
 """Variações de paleta do disco USA que reutilizam as montagens do editor."""
+# A função modifica a lista recebida. Uma segunda chamada sobre o resultado deve reconhecer
+# as alternativas que já foram incluídas pela mesma chave de arquivo, posição, paleta e bits.
 def completar(lista):
     def chave(e):
         return (e['archive'], e['offset'], e.get('clut_offset'), e['bpp'])
     # Entradas específicas e edições do usuário sempre têm preferência.
     existentes = {chave(e) for e in lista}
+    # Percorra uma cópia da sequência inicial para que as alternativas acrescentadas nesta etapa
+    # não sejam usadas como origem de novas variantes na mesma execução.
     for e in lista[:]:
         if e['archive'] != 'WA_MRG.MRG' or e['bpp'] != 4:
             continue

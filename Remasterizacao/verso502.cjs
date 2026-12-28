@@ -10,10 +10,14 @@ const out = path.join(temp,'textures')
 const base = path.join(b,'base')
 const baseline = JSON.parse(fs.readFileSync(path.join(b,'original.json'))).hashes
 const original = path.join(__dirname,'geracoes/457-ia.png')
+// As quatro primeiras colunas descrevem o retângulo em escala original. As duas últimas
+// selecionam seu índice nas molduras das cartas e na tela de senha, respectivamente.
 const pieces = [
   [0,0,128,128,3,0], [128,0,16,128,4,2], [128,128,16,72,5,3],
   [0,192,64,8,6,4], [64,192,64,8,7,5], [0,128,128,64,10,1]
 ]
+// O inventário identifica a revisão de partida. Valide a cópia em cache mesmo quando a
+// origem não precisar ser lida novamente para evitar misturar revisões.
 function stock(k) {
   const local=path.join(base,k)
   if(!fs.existsSync(local)){
@@ -62,6 +66,8 @@ async function project(buf,dy){
   }
   return sharp(out,{raw:{width,height,channels:4}}).png().toBuffer()
 }
+// A revisão gera um conjunto de recortes e manifestos dentro de build-502. As dimensões
+// corrigidas são compartilhadas entre as seis molduras e a visualização da senha.
 async function main(){
   const src=await sharp(original).resize(560,784,{fit:'fill'}).ensureAlpha()
     .extend({right:16,bottom:16,background:'#00000000'}).png().toBuffer()
@@ -85,6 +91,8 @@ async function main(){
           n++
         }
       }
+      // A variante já ampliada da textura de origem precisa conservar a largura esperada pelo
+      // manifesto. A amostragem por vizinho mais próximo preserva as bordas do recorte.
       const old=stock('textures/'+name)
       let data=buf
       if((await sharp(old).metadata()).width===512 && w===64)data=await sharp(buf).resize(512,64,{kernel:"nearest"}).png().toBuffer()

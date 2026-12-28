@@ -30,6 +30,8 @@ def u16(b: bytes, o: int) -> int:
     return b[o] | (b[o + 1] << 8)
 
 
+# Um deslocamento de destino é relativo ao começo do banco. A leitura de uma tabela não deve
+# consumir os primeiros bytes de outra como se fossem ponteiros adicionais.
 def tabela(b: bytes, o: int, fim: int, vizinhas: list[int] | None = None) -> list[int] | None:
     """Uma tabela de u16 que termina onde o primeiro alvo comeca (ou onde comeca a proxima tabela
     do mesmo nivel, quando elas estao encostadas)."""
@@ -58,6 +60,8 @@ def tabela(b: bytes, o: int, fim: int, vizinhas: list[int] | None = None) -> lis
     return alvos
 
 
+# Um candidato de quadro só é útil se seus descritores de partes couberem no banco. Rejeitar
+# cedo registros truncados reduz falsos positivos durante a busca setor a setor.
 def quadro(b: bytes, o: int) -> dict | None:
     if o + 4 > len(b):
         return None
@@ -89,6 +93,8 @@ def quadro(b: bytes, o: int) -> dict | None:
 
 def fluxo(b: bytes, o: int, fim: int) -> list[int] | None:
     """Os quadros de um fluxo (offsets), seguindo os pulos uma vez."""
+    # Registre os endereços das instruções visitadas. Uma animação que volta ao começo precisa
+    # ser enumerada uma vez, mesmo quando outro ramo também aponta para ela.
     vistos, quadros, fila = set(), [], [o]
     while fila:
         p = fila.pop()
@@ -155,6 +161,8 @@ def ler_banco(b: bytes) -> dict | None:
                 alvos_vistos += [x for x in t if x]
         return out
 
+    # Preserve os índices originais dos três níveis. Uma posição vazia ainda ocupa um número
+    # que pode ser referenciado pelas chamadas de criação de objetos em codigo_telas.py.
     tabs2 = nivel([o for o in nivel1 if o], 0)
     tabs3 = nivel([o for t in tabs2.values() if t for o in t if o], 0)
     for i, o1 in enumerate(nivel1):
@@ -188,6 +196,8 @@ def ler_banco(b: bytes) -> dict | None:
                         quadros[q] = f
                     bons.append(q)
                 caminhos[(i, j, k)] = bons
+    # A detecção automática tolera alguns caminhos inválidos em um banco parcialmente conhecido,
+    # mas também exige que exista ao menos um quadro com peças desenháveis.
     if ruins > max(2, len(caminhos) // 4):
         return None  # muita coisa sem sentido: nao e um banco
     if not any(f["partes"] for f in quadros.values()):
@@ -211,6 +221,8 @@ def achar_bancos(wa: bytes, inicio: int, fim: int) -> dict[int, dict]:
     return achados
 
 
+# Use a leitura direta quando o roteiro especifica os três índices. Para descobrir bancos em
+# regiões desconhecidas, prefira achar_bancos(), que valida a estrutura como um todo.
 def caminho_direto(b: bytes, i: int, j: int, k: int) -> tuple[list[int], dict[int, dict]] | None:
     """O fluxo (objeto i, variante j, animacao k) lido como o jogo le: so seguindo os ponteiros, sem saber o
     tamanho das tabelas. Algumas tabelas se sobrepoem (a de animacoes dos itens do menu do SU.MRG continua

@@ -4,6 +4,8 @@ Código do mod e ferramentas para editar texturas de **Yu-Gi-Oh! Forbidden Memor
 
 Este repositório contém o código. As imagens remasterizadas, as matrizes de edição, o disco do jogo e os pacotes pessoais permanecem locais. **Para ver o visual HD no jogo, você precisa de um conjunto de texturas compatível.** Compilar os objetos gera apenas a parte executável do mod.
 
+Para alterar o código, consulte o [guia de desenvolvimento](docs/DESENVOLVIMENTO.md). Ele apresenta os módulos, os formatos de dados e os testes de manutenção.
+
 ## Plataformas
 
 | Sistema | Arquivos gerados em `build/` |

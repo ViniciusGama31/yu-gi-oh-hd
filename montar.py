@@ -34,6 +34,8 @@ MANIFEST = os.path.join(comum.TEXTURAS, "manifest.json")
 ORIGINAIS = comum.ORIGINAIS
 
 
+# O índice guarda o hash da imagem original. Listar apenas as fontes alteradas também
+# permite retirar uma substituição quando o usuário restaura todos os arquivos de origem.
 def editados(reg: dict, rel: str) -> tuple[str | None, list[dict]]:
     inteira = comum.editavel(rel)
     mexeu = None
@@ -147,6 +149,8 @@ def arquivo_no_pacote(rel: str, k: int | None) -> str:
     return nome if k is None else f"{nome[:-4]}-c{k}.png"
 
 
+# A geometria do índice é expressa em pixels originais. Normalize a imagem antes de calcular
+# a escala comum dos vários recortes que podem contribuir para uma única textura.
 def normalizar(im, w: int, h: int):
     """Uma edicao em escala quebrada (ex.: 1259x658 sobre 320x168, ou proporcao um pouco diferente): vira o
     multiplo inteiro mais proximo do original (3x, 4x...), para os pedacos caberem certinho."""
@@ -272,6 +276,8 @@ def completar_piso(arq, coluna):
     return coluna
 
 
+# Componha em ordem de prioridade crescente. A imagem inteira recebe primeiro os recortes
+# individuais e depois as partes das montagens, respeitando seus mapas de propriedade.
 def montar(rel: str, reg: dict, inteira_editada: str | None, sprites: list[dict],
            pecas: list | None = None) -> tuple[str, list[dict]]:
     """A imagem com as edicoes, cortada nos pedacos que o jogo carrega. Devolve o tamanho e as entradas."""
@@ -293,6 +299,8 @@ def montar(rel: str, reg: dict, inteira_editada: str | None, sprites: list[dict]
             os.makedirs(os.path.dirname(destino), exist_ok=True)
             shutil.copyfile(inteira_editada, destino)
             return f"{w}x{h} ({w // w0}x)", [dict(e, file=arq, fonte=rel) for e in parte["entradas"]]
+    # A maior escala encontrada orienta o tamanho da tela de trabalho. Preserve as coordenadas
+    # originais do índice até converter as duas bordas de cada recorte.
     escala = 1.0
     figuras = {}
     if inteira_editada:
@@ -334,6 +342,8 @@ def montar(rel: str, reg: dict, inteira_editada: str | None, sprites: list[dict]
         if im.size != (x1 - x0, y1 - y0):
             im = im.resize((x1 - x0, y1 - y0), Image.NEAREST)
         base.paste(im, (x0, y0))  # troca o retangulo inteiro, transparencia incluida
+    # fx e fy localizam o pedaço na montagem editada. x e y localizam a mesma região na folha.
+    # Converta as duas regiões com suas respectivas escalas antes de desfazer o espelhamento.
     donos: dict = {}
     for c, mreg, pt in pecas:  # cada pedaco da imagem montada volta para o lugar dele na folha
         im = figuras[c]
@@ -405,6 +415,8 @@ def montar(rel: str, reg: dict, inteira_editada: str | None, sprites: list[dict]
     nb, no = np.asarray(base), np.asarray(orig)
     entradas = []
     stem = rel[:-4]
+    # A unidade de publicação é a parte que o jogo lê. Uma coluna inalterada continua vindo
+    # do disco e uma coluna alterada pode atender várias entradas do manifesto.
     for k, parte in enumerate(reg["partes"]):
         if not parte["entradas"]:
             continue
@@ -532,6 +544,8 @@ def geometria_peca(caminho: str, p: dict) -> tuple[int, int, int, int]:
     return p["x"] - (w - w0) // 2, p["y"] - (h - h0) // 2, w, h
 
 
+# pecas.txt é lido por ler_pecas em personagens_hd.c. Mantenha os campos opcionais de
+# identificação antes do caminho, que pode conter espaços.
 def escrever_pecas(indice: dict) -> None:
     """O pecas.txt que o codigo do mod (personagens_hd.c) le: banco, quadro, posicao e tamanho (em 1x) e a
     imagem inteira editada (copiada para textures\\pecas_inteiras\\). So as editadas."""
@@ -587,6 +601,8 @@ def personagens_por_codigo(indice: dict) -> set[str]:
     return {p["imagem"] for p in lista if p["efeito"] in marcados} | pecas_por_codigo(indice)
 
 
+# A chave em personagens_hd.c reúne efeito, corpo, olhos e boca. Uma imagem escolhida aqui
+# substitui a linha inteira da grade do jogo, inclusive as camadas que não foram editadas.
 def escrever_personagens(indice: dict) -> list[str]:
     """O personagens.txt que o codigo do mod (personagens_hd.c) le: cada imagem inteira de personagem e o
     quadro que cada camada (corpo, olhos, boca) mostra nela. So entram os personagens que voce editou (os
@@ -622,6 +638,8 @@ def escrever_personagens(indice: dict) -> list[str]:
                       f"{p['x']} {p['y']} {p['w']} {p['h']} textures/{PASTA_PERS}/{dentro}")
         imagens.append(dentro)
     # As camadas de fala e de piscada mudam de forma independente.
+    # Combine fala e piscada somente depois de escrever os PNGs de origem. O conjunto querem
+    # também protege as combinações geradas da limpeza de arquivos obsoletos.
     from Remasterizacao.quadros500 import combinar
     combinar(pasta, linhas, imagens, querem)
     querem.add(os.path.normcase(PERSONAGENS_TXT))
@@ -678,6 +696,8 @@ def aba_de(rel: str) -> str:
     return "Outras"
 
 
+# O editor do jogador não tem o índice completo do criador. Exporte os vínculos necessários
+# para recompor no pacote as montagens que ainda possuem peças editáveis.
 def escrever_mapa(indice: dict, no_pacote: dict) -> None:
     """textures\\_editor\\mapa.json: para o editor de quem so tem o pacote. Diz, de cada imagem montada cujas
     pecas estao todas no pacote, onde cada peca fica na folha (posicoes e o mapa de qual peca aparece em cada
@@ -759,6 +779,8 @@ def copiar_se_mudou(de: str, para: str) -> None:
     shutil.copy2(de, para)
 
 
+# Este caminho é ativado por Remasterizacao/mods-local.txt. O arquivo de propriedade vincula
+# a cópia ao diretório do editor e impede assumir uma instalação de outra origem.
 def publicar_hd(config):
     """Publica só o pacote do criador, sem alterar a distribuição instalada."""
     from pathlib import Path
@@ -794,6 +816,8 @@ def publicar_hd(config):
     for nome in ("mod.json", "yu-gi-oh-hd.o", "yu-gi-oh-hd.x86_64-windows.o", "yu-gi-oh-hd.aarch64-translated.o"):
         arquivos[Path(nome)] = Path(comum.AQUI) / nome
     # Só retirar arquivos que o manifesto ou o índice anterior do editor administrava.
+    # publicados.json registra os arquivos gerenciados. Uma remoção no pacote de origem precisa
+    # ser refletida no destino sem remover arquivos que não faziam parte do conjunto anterior.
     indice = Path(config).parent / "publicados.json"
     anteriores = set()
     if indice.is_file():
@@ -825,6 +849,8 @@ def publicar_hd(config):
     indice.with_suffix(".tmp").replace(indice)
 
 
+# A sincronização com a instalação configurada tem precedência sobre a prévia local. Confira
+# esse destino ao executar testes em uma cópia de uma biblioteca já existente.
 def espelhar(imagens: list[str] | None = None) -> None:
     """Usa o destino local configurado ou a prévia isolada no projeto do mod."""
     config = os.path.join(comum.AQUI, "Remasterizacao", "mods-local.txt")
@@ -957,6 +983,8 @@ def aplicar_margens(indice: dict, lista: list, por_codigo: set) -> int:
     return n
 
 
+# Conserve o vínculo entre a entrada agrupada do jogo e as partes do editor. O próximo
+# ciclo de montagem precisa voltar das regiões publicadas às fontes individuais.
 def fontes_hd(lista):
     """Reabrir no editor as peças originais de uma folha compartilhada."""
     import json
@@ -1091,6 +1119,8 @@ def agrupar_hd(lista):
             arq = pasta / f"{inicio:x}-{q:x}.png"
             tela.save(arq, compress_level=2)
             feitos[chave] = arq.relative_to(tx).as_posix()
+        # A geometria da região agrupada perde as fronteiras das partes. Serialize os itens originais
+        # em _editor para que fontes_hd consiga reabrir o grupo na próxima sessão.
         dados = json.dumps(itens, ensure_ascii=False).encode("utf8")
         grupo = "regiao-" + hashlib.sha256(dados).hexdigest()[:24] + ".json"
         (tx / "_editor" / grupo).write_bytes(dados)
@@ -1130,6 +1160,8 @@ def estatisticas_hd(entradas):
         tmp.replace(caminho)
 
 
+# O vigia e o editor web compartilham este fluxo. dono indica quais camadas refazer para
+# um caminho alterado e usam lista as montagens que alimentam cada camada.
 class Montador:
     def __init__(self) -> None:
         self.indice = comum.ler_indice()
@@ -1161,6 +1193,8 @@ class Montador:
             except Exception:
                 pass
 
+    # Reconstrua a camada a partir do estado atual de todas as fontes. Manter um recorte antigo
+    # por engano também manteria uma substituição depois de restaurar a edição.
     def refazer(self, rel: str) -> None:
         reg = self.indice["imagens"][rel]
         inteira, sprites = editados(reg, rel)
@@ -1188,6 +1222,8 @@ class Montador:
         cols = len({e["file"] for e in entradas})
         print(f"  {rel}: {' + '.join(partes)} -> {tam}, em {cols} pedaco(s), {len(entradas)} entrada(s)")
 
+    # Remonte primeiro as entradas da extração e incorpore as do inspetor. Agrupar antes de
+    # expandir as variantes evita que uma cópia de paleta substitua uma edição específica.
     def gravar(self) -> None:
         lista = [dict(e) for es in self.no_pacote.values() for e in es]
         for e in lista:
@@ -1201,6 +1237,8 @@ class Montador:
         lista = completar(agrupar_hd(lista))
         # as margens (do jogo modificado) sairam: a pasta delas, se ficou de um teste, sai tambem
         shutil.rmtree(os.path.join(comum.TEXTURAS, PASTA_MARGENS), ignore_errors=True)
+        # Troque o manifesto por inteiro para que leitores não encontrem JSON parcial. Essa troca
+        # cobre apenas o manifesto. Os mapas, índices e PNGs são atualizados separadamente.
         tmp = MANIFEST + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(lista, f, ensure_ascii=False, indent=1)
@@ -1225,6 +1263,8 @@ class Montador:
         except Exception as e:
             print(f"  abertura: erro: {e}")
 
+    # O cálculo de por_codigo deve preceder refazer(). Imagens desenhadas pelo hook nativo
+    # não devem ser reaplicadas sobre os fragmentos da folha.
     def tudo(self) -> None:
         self.video()
         self.por_codigo = personagens_por_codigo(self.indice)
@@ -1271,6 +1311,8 @@ def main() -> int:
         except OSError:
             return None
     video_antes = marca_video()
+    # O vigia usa data e tamanho apenas para encontrar mudanças. refazer() ainda compara os
+    # pixels com os originais e pode concluir que a edição não precisa entrar no pacote.
     while True:
         time.sleep(1.0)
         agora = fotografar([comum.INTEIRAS, comum.PECAS, comum.RECORTADAS])

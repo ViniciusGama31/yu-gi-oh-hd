@@ -13,11 +13,15 @@ class A:
     bin = None
     wa = None
 
+# As amostras são trechos locais para comparar com o leitor de bancos. Execute este arquivo
+# como comando, pois a leitura e a gravação acontecem assim que o módulo é carregado.
 wa = extrair.ler_wa(A())
 saida = os.path.join(AQUI, "diagnostico")
 os.makedirs(saida, exist_ok=True)
 setores = {"resultados": 0xEE6000, "historia": 0xFEC000, "freeduel": 0xF54800, "opcoes": 0x109B000,
            "gameover": 0x10C4000}
+# A tabela dos efeitos usa setores. Multiplique pelo tamanho útil do setor antes de aplicar
+# o deslocamento ao conteúdo de WA_MRG já extraído por ler_wa().
 for i in range(3):
     setores[f"efeito{i}"] = (15182 + i * 50 + 49) * 2048
 for nome, o in setores.items():
@@ -36,6 +40,8 @@ slus = extrair.ler_slus(A())
 if slus:
     with open(os.path.join(saida, "slus_cauda_19c800.bin"), "wb") as f:
         f.write(slus[0x19C800:0x19C800 + 0x4000])
+    # O endereço das tabelas é um endereço em memória. Para ler no arquivo, desconte a base de
+    # carga e recoloque o cabeçalho do executável.
     a = 0x80090800 - 0x80010000 + 0x800
     with open(os.path.join(saida, "slus_tabelas_80090800.bin"), "wb") as f:
         f.write(slus[a:a + 0x1000])

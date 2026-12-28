@@ -50,6 +50,8 @@ ARQUIVOS: dict[str, bytes] = {}   # nome do arquivo do disco -> bytes (WA_MRG e 
 
 
 # --- o disco ---------------------------------------------------------------
+# Disco expõe blocos de dados ISO de 2048 bytes mesmo quando o BIN inclui cabeçalhos por setor.
+# Os LBAs do diretório apontam para setores, enquanto os tamanhos dos arquivos contam bytes úteis.
 class Disco:
     def __init__(self, caminho: str) -> None:
         self.f = open(caminho, "rb")
@@ -103,6 +105,8 @@ class Disco:
         return lba, tam
 
 
+# As tabelas de coordenadas em codigo_telas.py correspondem à edição americana. Uma imagem
+# de outra edição pode ter arquivos com os mesmos nomes e endereços internos incompatíveis.
 def ler_wa(args) -> bytes:
     if args.wa or (args.bin and os.path.realpath(args.bin) != os.path.realpath(comum.DISCO_USA)):
         sys.exit("Este projeto usa apenas o BIN americano em " + comum.DISCO_USA)
@@ -143,6 +147,8 @@ def ler_slus(args) -> bytes | None:
 
 
 # --- os lugares das imagens: as tabelas do projeto, sem gravar nada --------
+# A subclasse reaproveita as tabelas do extrator original. image() coleta pedidos para processar
+# as colunas em conjunto mais tarde, quando já conhecemos todas as leituras de cada folha.
 class Locais(locais.Extractor):
     def __init__(self, wa: bytes, su: bytes | None = None) -> None:
         super().__init__("", "")
@@ -156,6 +162,8 @@ class Locais(locais.Extractor):
         if archive not in ARQUIVOS:
             return
         entries = clut_entries if clut_entries is not None else {4: 16, 8: 256, 16: 0}[bpp]
+        # Uma mesma faixa de bytes pode aparecer com paletas e recortes distintos. A chave deve
+        # preservar essas alternativas mesmo que o endereço de origem coincida.
         identidade = (archive, offset, words, rows, bpp, clut_offset if entries else None, stride, crop)
         if identidade in self.emitted:
             return
@@ -199,6 +207,8 @@ def expandir(cores: np.ndarray) -> np.ndarray:
     return out
 
 
+# offset e clut_offset contam bytes. words e stride contam palavras de 16 bits. Separe os
+# índices de paleta do menos para o mais significativo antes de recortar em pixels.
 def decodificar(wa: bytes, p: dict) -> np.ndarray:
     wa = ARQUIVOS.get(p.get("archive", WA), wa)   # a imagem pode ser do SU.MRG
     words, rows, stride = p["words"], p["rows"], p["stride"]
@@ -288,6 +298,8 @@ def caixas(alfa: np.ndarray, folga: int = 1) -> list[tuple[int, int, int, int]]:
     return [(c[0], c[1], c[2] - c[0], c[3] - c[1]) for c in bx]
 
 
+# Mantenha esta normalização em sincronia com comum.hash_arquivo. O editor compara seus
+# resultados para decidir se um recurso local precisa ser preservado durante a reextração.
 def digest_limpo(img: np.ndarray) -> str:
     a = img.copy()
     a[a[:, :, 3] == 0] = 0
@@ -311,6 +323,8 @@ def registrar(indice, estado, rel, img, base, mascara, partes) -> None:
     .originais; `mascara` (grade de blocos) diz onde a camada vale; `partes`: (x, largura, entradas)
     = os pedacos que o jogo carrega (uma coluna de 64 palavras cada)."""
     h, w = img.shape[:2]
+    # Duas máscaras podem exibir os mesmos pixels sobre bases diferentes. Deduplique apenas o par
+    # inteiro para que a futura remontagem preserve o conteúdo encoberto de cada origem.
     digest = digest_limpo(img) + digest_limpo(base)
     if digest in estado["por_pixels"]:  # a mesma figura em outro pacote: um arquivo so
         reg = indice["imagens"][estado["por_pixels"][digest]]
@@ -328,6 +342,8 @@ def registrar(indice, estado, rel, img, base, mascara, partes) -> None:
         comum.lembrar(destino, digest_limpo(img))
     reg = {"w": w, "h": h, "hash": digest_limpo(img), "mascara": mascara, "sprites": [],
            "partes": [{"x": x, "w": pw, "entradas": ents} for x, pw, ents in partes]}
+    # Uma edição da imagem inteira e outra de um recorte podem coexistir. Confira o hash de cada
+    # saída independentemente, inclusive quando a inteira foi preservada logo acima.
     bx = [b for b in caixas(img[:, :, 3] > 0) if b[2] * b[3] >= 4]  # pontinhos soltos ficam so na inteira
     if len(bx) > 1 or (bx and (bx[0][2] < w or bx[0][3] < h)):
         pasta = os.path.join(comum.RECORTADAS, rel[:-4])
@@ -416,6 +432,8 @@ def emendas(tela: np.ndarray, pecas: list, x0: int, y0: int) -> float | None:
     return float(np.mean(saltos) / (np.mean(dentro) + 8))
 
 
+# Compare regiões em palavras para que candidatas de 4 e 8 bits disputem a mesma área do disco.
+# Uma região sem amostras suficientes não fornece evidência para escolher uma leitura.
 def melhor(leituras: dict, cands: list, x0: int, y0: int, ww: int, hh: int):
     """A leitura certa de um bloco (x0, y0, ww, hh em palavras/linhas): primeiro a profundidade,
     depois a paleta, a menos aspera. None se o bloco esta vazio."""
@@ -489,6 +507,8 @@ def folha(indice, estado, wa: bytes, stem: str, ps: list[dict]) -> dict:
                 usadas[r] = usadas.get(r, 0) + 1
     ordem = sorted(usadas, key=lambda r: -usadas[r])
     info = {"grade": grade, "leituras": leituras, "rel_de": {}, "ncol": ncol, "linhas": linhas, "GX": GX, "GY": GY}
+    # A máscara registra a escolha por bloco para montar.montar(). Os zeros preservam os bytes
+    # da base, mesmo onde a prévia desta camada é transparente.
     for k, r in enumerate(ordem, 1):
         bpp, clut = r
         ppw = PPW[bpp]
@@ -530,6 +550,8 @@ def salvar_dono(nome: str, dono: np.ndarray, partes: list) -> list:
     usados = set(np.unique(mapa).tolist())
     return [p for p in partes if p.get("id") is None or p["id"] + 1 in usados]
 
+# O retrato é uma composição vinculada às partes extraídas. Mantenha os vínculos para que
+# uma edição na tela de Free Duel volte às entradas de textura que o jogo consulta.
 def montar_retratos_free_duel(indice, estado, wa: bytes, rels: dict) -> int:
     """Os 40 retratos do Free Duel (FreeDuel_Init, screen_runtime.c: registros de 0x980 bytes em 0xF55000,
     24 palavras x 48 linhas de 8 bits e a paleta de 64 cores logo depois), cada um com o nome do duelista
@@ -680,6 +702,8 @@ def montar_bancos(indice, estado, wa: bytes, sheets, infos: dict, slus: bytes | 
                 return s, lx, ly, ww
         return None
 
+    # Um objeto pode exigir uma combinação de bits e paleta ausente na prévia da folha.
+    # Registre essa leitura sob demanda para que também tenha um caminho de edição reversível.
     def leitura_de(s, bpp, clut) -> str:
         """O nome (no indice) da leitura inteira da folha com esta profundidade e paleta: a camada,
         se ha uma, ou uma leitura escondida (so em .originais) para o montar.py ter onde colar."""
@@ -780,6 +804,8 @@ def montar_bancos(indice, estado, wa: bytes, sheets, infos: dict, slus: bytes | 
 
         def montar_quadro(q, i_obj=None):
             """O quadro q com a leitura que deixa ele com cara de imagem: (bpp, tela, pecas, x0, y0)."""
+            # O mesmo quadro pode ter páginas de textura diferentes conforme o objeto que o solicita.
+            # O índice do objeto precisa acompanhar o número do quadro na chave de reutilização.
             if (q, i_obj) in resultado:
                 return resultado[(q, i_obj)]
             f = banco["quadros"][q]
@@ -859,6 +885,8 @@ def montar_bancos(indice, estado, wa: bytes, sheets, infos: dict, slus: bytes | 
             resultado[(q, i_obj)] = melhor[1:] if melhor else None
             return resultado[(q, i_obj)]
 
+        # Só a cópia em .originais representa o quadro extraído. O arquivo em inteiras pode conter
+        # trabalho do usuário e é comparado com a versão registrada na extração anterior.
         def gravar(nome, tela, partes):
             nonlocal feitas
             d = digest_limpo(tela)
@@ -1158,6 +1186,8 @@ def montar_bancos(indice, estado, wa: bytes, sheets, infos: dict, slus: bytes | 
                 for j, anims in camadas.items():
                     base = anims.get(0) or next(a for _, a in sorted(anims.items()) if a)
                     parado[j] = base[0]
+                # Todas as expressões usam os mesmos limites. Medir cada pose separadamente faria o rosto
+                # mudar de posição ao alternar o quadro de olhos ou de boca.
                 todas_r = [r for anims in camadas.values() for a in anims.values() for r in a]
                 gx0 = min(r[2] for r in todas_r)
                 gy0 = min(r[3] for r in todas_r)
@@ -1187,6 +1217,8 @@ def montar_bancos(indice, estado, wa: bytes, sheets, infos: dict, slus: bytes | 
                         vis = t_[:, :, 3] > 0
                         alvo[vis] = t_[vis]
                         base_id = len(partes)
+                        # Em uma piscada ou fala, as demais camadas só dão contexto visual. Marcar sua área como
+                        # sem dono impede que a remontagem copie parte do corpo para a camada editada.
                         meus = not troca or j in troca
                         area = dono[oy:oy + t_.shape[0], ox:ox + t_.shape[1]]
                         area[vis] = np.where(meus, dn[vis] + base_id, -2)  # -2: de uma camada que nao e desta imagem
@@ -1358,6 +1390,8 @@ def main() -> int:
     else:
         print(f"  (nao achei o {SU}: o menu principal fica de fora)")
 
+    # Leia o índice antes de escrever qualquer PNG editável. Sem a referência anterior não há
+    # como distinguir nessa comparação uma edição local de uma saída antiga do extrator.
     antigo = {}
     if os.path.isfile(comum.INDICE):
         try:
@@ -1395,6 +1429,8 @@ def main() -> int:
     loc.emit_sheets()
     print(f"{len(loc.pedidos)} leituras de imagem no WA_MRG e no SU.MRG. Decodificando e recortando...")
 
+    # O índice contém os vínculos duráveis. estado mantém a referência anterior e os índices
+    # auxiliares necessários somente nesta passagem de extração.
     indice = {"versao": 2, "imagens": {}}
     estado = {"por_pixels": {}, "preservadas": 0, "sprites": 0, "antigo": antigo, "refazer": args.refazer}
 
@@ -1433,6 +1469,8 @@ def main() -> int:
         if n % 50 == 0:
             print(f"  telas: {n}/{len(folhas)}  ({len(indice['imagens'])} imagens, {estado['sprites']} sprites)")
     print("  Lendo os bancos de exibicao (como o jogo monta cada objeto)...")
+    # Monte os quadros depois de registrar as folhas. Os objetos do banco precisam resolver
+    # suas coordenadas para as camadas já identificadas em infos.
     nm = montar_bancos(indice, estado, wa, loc.sheets, infos, ler_slus(args))
     nm += montar_retratos_free_duel(indice, estado, wa, rels_soltas)
     print(f"  {nm} imagens montadas em inteiras\\montadas\\ (telas, animacoes, cenas e personagens)")
@@ -1485,6 +1523,8 @@ def main() -> int:
     preservadas, sprites_total = estado["preservadas"], estado["sprites"]
 
     comum.salvar_cache()
+    # indice.json alimenta as ferramentas de criação. O jogo carrega textures/manifest.json,
+    # que a montagem preenche conforme surgem substituições efetivas.
     with open(comum.INDICE, "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, indent=0)
     os.makedirs(comum.TEXTURAS, exist_ok=True)

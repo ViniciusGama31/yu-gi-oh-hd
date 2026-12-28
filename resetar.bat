@@ -1,4 +1,5 @@
 @echo off
+rem Feche o jogo e os vigias antes de arquivar as capturas automaticas e a pasta de telas.
 title resetar
 cd /d "%~dp0"
 set PY=python

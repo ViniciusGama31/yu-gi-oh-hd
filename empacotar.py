@@ -24,6 +24,8 @@ SAIDA = os.path.join(AQUI, "_pacote")
 PASTA = os.path.join(SAIDA, "yu-gi-oh-hd")
 TEX = os.path.join(AQUI, "textures")
 
+# O pacote lê os objetos disponíveis na raiz. compilar.py escreve em build por plataforma,
+# então confira as versões aqui antes de montar a distribuição de trabalho.
 CODIGO = ["yu-gi-oh-hd.o", "yu-gi-oh-hd.x86_64-windows.o", "yu-gi-oh-hd.aarch64-translated.o"]
 FONTE = ["personagens_hd.c", "abertura.c", "pl_mpeg.h", "LICENSE", "LICENSE-Re-Decomp.txt"]
 FORA_DE_TEXTURES = {"_editor"}                 # pastas de textures que o jogo nao usa
@@ -57,6 +59,8 @@ def copiar(de: str, para: str) -> None:
     shutil.copy2(de, para)
 
 
+# A saída é recriada a cada execução. Mantenha novas edições na árvore de trabalho e guarde
+# pacotes anteriores que precisem sobreviver à próxima montagem em outro diretório.
 def main() -> int:
     if not os.path.isfile(os.path.join(TEX, "manifest.json")):
         sys.exit("Nao achei textures\\manifest.json: rode o montar.bat primeiro.")
@@ -88,6 +92,8 @@ def main() -> int:
             copiar(os.path.join(raiz, a), os.path.join(PASTA, "textures", rel))
             n += 1
 
+    # O port resolve os caminhos do manifesto a partir de textures. O hook de personagens lê
+    # outro índice e resolve seus caminhos a partir da raiz do mod.
     # conferencia: tudo o que o jogo vai pedir esta na pasta?
     faltando = []
     with open(os.path.join(TEX, "manifest.json"), encoding="utf-8") as f:
@@ -118,6 +124,8 @@ def main() -> int:
     proibidos = [os.path.relpath(os.path.join(r, a), PASTA) for r, _, aa in os.walk(PASTA) for a in aa
                  if a.upper().endswith((".MRG", ".STR", ".BIN", ".MP4")) or "originais" in r]
 
+    # O diretório superior do ZIP determina onde o importador encontra mod.json. Conserve esse
+    # prefixo mesmo ao produzir o pacote em uma pasta de trabalho diferente.
     # o .zip (zipfile leva tambem os arquivos que comecam com ponto)
     zip_caminho = os.path.join(SAIDA, "yu-gi-oh-hd.zip")
     if os.path.isfile(zip_caminho):
@@ -133,6 +141,8 @@ def main() -> int:
     print(f"Pasta pronta: {PASTA}")
     print(f"  {n} arquivo(s) de textura, {len(pedidos)} pedidos pelo manifest, {tam / 1e6:.1f} MB")
     print(f"Zip pronto:   {zip_caminho}  ({os.path.getsize(zip_caminho) / 1e6:.1f} MB)")
+    # O ZIP já foi escrito quando estas verificações são relatadas. Confira as mensagens e o
+    # código de saída antes de considerá-lo utilizável.
     if not any(os.path.isfile(os.path.join(PASTA, a)) for a in CODIGO):
         print("ATENCAO: nenhum .o de codigo: os personagens inteiros e a abertura nao vao funcionar.")
     if faltando:

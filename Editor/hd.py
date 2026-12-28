@@ -15,6 +15,8 @@ ROOT = Path(comum.AQUI) / 'Remasterizacao'
 STATE = ROOT / 'progresso.json'
 
 
+# O arquivo temporário fica ao lado do destino para que replace publique um JSON completo.
+# O chamador mantém a trava de escrita ao longo da operação que também altera os PNGs.
 def gravar(arq, obj):
     arq.parent.mkdir(parents=True, exist_ok=True)
     tmp = arq.with_suffix('.tmp')
@@ -40,6 +42,8 @@ def copia(src, dst):
     tmp.replace(dst)
 
 
+# Cada lote contém imagens em escala inteira permitida. O mínimo e o máximo do alfa indicam
+# se a edição eliminou pixels transparentes ou introduziu transparência em uma imagem opaca.
 def conferir(r, arquivo, reg):
     with Image.open(arquivo) as im:
         escala = im.width // reg['w']
@@ -53,6 +57,8 @@ def conferir(r, arquivo, reg):
     return escala
 
 
+# O primeiro lote calibra o fluxo de revisão. Reimportar o mesmo número preserva a lista de
+# itens, mas uma nova versão precisa ser aprovada antes da instalação automática.
 def importar(c, lote):
     if not re.fullmatch(r'[0-9]{3,6}', lote):
         raise ValueError('Número de lote inválido')
@@ -72,6 +78,8 @@ def importar(c, lote):
         escala = conferir(r, src, regs[r])
         h = comum.hash_arquivo(str(src))
         d = s['itens'].setdefault(r, {})
+        # O hash dos pixels permite reusar uma versão que só mudou de codificação no disco.
+        # A lista de versões conserva as anteriores mesmo quando hd passa a apontar para outra.
         if d.get('hash') == h and d.get('lote') == lote:
             continue
         v = f'biblioteca/{lote}/{h}.png'
@@ -90,6 +98,8 @@ def arquivo(s, r, tipo, index=-1):
     return ROOT/d[tipo]
 
 
+# Várias montagens podem compartilhar uma camada. Invalide a união das dependências e publique
+# o manifesto uma vez depois de refazer todas as camadas afetadas.
 def montar_lote(c, nomes):
     camadas = set()
     for r in nomes:
@@ -106,6 +116,8 @@ def aplicar(c, s, alvos, acao, alvo):
     pasta = ROOT/'backups'/token
     regs = c.registros()
     plano = {}
+    # Planeje e confira todas as fontes antes de trocar a primeira imagem instalada. Itens iguais
+    # não entram no plano nem precisam de restauração em caso de erro.
     for r, src in alvos.items():
         if r not in regs:
             raise ValueError('Imagem desconhecida')
@@ -124,6 +136,8 @@ def aplicar(c, s, alvos, acao, alvo):
     if not plano:
         gravar(STATE, s)
         return 0
+    # O registro durável permite localizar as cópias pelo token. Se a remontagem falhar, restaure
+    # as fontes primeiro e só então derive novamente as texturas e o manifesto.
     gravar(pasta/'operacao.json', dict(acao=acao, alvo=alvo, itens=list(plano)))
     try:
         for r, src in plano.items():
@@ -138,6 +152,8 @@ def aplicar(c, s, alvos, acao, alvo):
     return len(plano)
 
 
+# A versão manual tem histórico próprio. Uma instalação HD posterior consulta protegida
+# para escolher entre a edição do usuário e a última versão aprovada do lote.
 def manual(c, r, im):
     s = ler()
     v = 'manuais/' + uuid.uuid4().hex + '.png'
@@ -149,6 +165,8 @@ def manual(c, r, im):
     aplicar(c, s, {r: ROOT/v}, 'Edição protegida', r)
 
 
+# Contrato dos comandos de hd.js. A seleção é resolvida por imagem, lote, categoria ou
+# biblioteca completa. A ausência dos três filtros tem alcance global.
 def executar(c, p):
     s = ler()
     regs = c.registros()
@@ -180,6 +198,8 @@ def executar(c, p):
             d.update(status='Aprovada', aprovada=d['hd'], aprovada_hash=d['hash'])
         s['lotes'][lote]['validado'] = True
         evento(s, 'Lote aprovado', lote)
+        # A aprovação pode terminar sem copiar nada. Com instalação automática ativa, a mesma
+        # chamada prossegue pelo caminho comum de instalação e geração de backup.
         if not s['auto']:
             gravar(STATE, s)
             return dict(ok=True, msg='Lote aprovado. Instalação automática pausada.')
@@ -192,6 +212,8 @@ def executar(c, p):
                 alvos = {x:pasta/x for x in nomes if not s['itens'][x].get('protegida')}
                 return dict(ok=True,total=aplicar(c,s,alvos,'Desfazer lote',lote))
         raise ValueError('Sem instalação anterior desse lote.')
+    # A restauração global pausa o modo automático. Restaurar uma categoria ou lote preserva as
+    # edições protegidas. O comando dirigido a uma imagem permite restaurá-la explicitamente.
     if a in ('instalar','original'):
         global_ = alvo=='Todas'
         if a=='instalar' and not global_ and not s['auto']:
@@ -223,6 +245,8 @@ def executar(c, p):
         d['status']='Aprovada'
         if s['lotes'][d['lote']]['validado']:
             d.update(aprovada=d['hd'], aprovada_hash=d['hash'])
+    # Selecionar uma revisão anterior volta a colocá-la em análise. A versão instalada não muda
+    # com esta operação de navegação no histórico.
     elif a=='versao':
         v=d['versoes'][int(p['index'])]
         d.update(hd=v['arq'],hash=v['hash'],escala=v['escala'],status='Revisão')

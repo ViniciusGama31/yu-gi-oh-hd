@@ -1,4 +1,5 @@
 @echo off
+rem O script preserva o MP4 de trabalho por padrao. Use --refazer apenas para renovar a copia.
 title videos
 cd /d "%~dp0"
 set PY=python

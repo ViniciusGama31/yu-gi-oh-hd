@@ -16,6 +16,8 @@ pacote sobe para a VRAM (notes/mrg-files.md e os comentarios de extract_images.p
 SETOR = 0x800
 
 # (offset no WA_MRG, x, y, largura, altura) de cada bloco de paleta na VRAM
+# Cada bloco descreve a cópia de uma paleta para a VRAM. O deslocamento de origem conta bytes
+# e a largura da região conta palavras. paleta() faz a conversão entre esses espaços.
 PAL_BOOT = [(0xB60000, 512, 248, 256, 8), (0xB61000, 640, 232, 16, 8)]
 PAL_SENHA = [(0xFB7800, 256, 240, 256, 16)]
 PAL_LIBRARY = [(0xF20800, 256, 246, 256, 2), (0xF06800, 256, 240, 256, 16)]
@@ -27,6 +29,8 @@ VERSO_CARTA = (0, 2, 0, 0xD, 0x107, False)   # func_800283F4.c: o verso/frente d
 TERRENOS = ("normal", "forest", "wasteland", "mountain", "meadow", "sea", "dark")
 
 
+# Este catálogo vincula a configuração que o roteiro pede aos bancos que extrair.py lê.
+# Ao acrescentar uma tela, confira o arquivo, as folhas e a ordem das paletas em conjunto.
 def telas() -> dict:
     t = {
         # overlays/password/shop.c:224 e :250
@@ -172,6 +176,8 @@ PERSONAGENS = {
 
 # src/pc/cards/tables.c, Tables_DuelistNames: o numero do duelista (o retrato N do Free Duel e o duelista N;
 # o retrato 0 e o icone do Build Deck)
+# O nome aqui serve para organizar arquivos. Mantenha os números do roteiro estáveis, inclusive
+# a posição reservada no começo da sequência, para que os retratos continuem alinhados.
 DUELISTAS = ("Unused", "Simon Muran", "Teana", "Jono", "Villager 1", "Villager 2", "Villager 3", "Seto", "Heishin",
              "Rex Raptor", "Weevil Underwood", "Mai Valentine", "Bandit Keith", "Shadi", "Yami Bakura", "Pegasus",
              "Isis", "Kaiba", "Mage Soldier", "Jono 2nd", "Teana 2nd", "Ocean Mage", "High Mage Secmeton",
@@ -194,6 +200,8 @@ def bancos_cobertos() -> set:
             and d.get("arquivo", "WA_MRG.MRG") == "WA_MRG.MRG"}
 
 
+# A ordem dos blocos resolve sobreposições da mesma coordenada. Uma ausência retorna None
+# para que o chamador possa ignorar a leitura sem escolher uma cor arbitrária.
 def paleta(paletas: list, cx: int, cy: int) -> int | None:
     """O offset no WA_MRG da paleta que esta em (cx, cy) na VRAM; o primeiro bloco que a cobre."""
     for disco, x, y, w, h in paletas:

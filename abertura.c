@@ -27,6 +27,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* A implementação de PL_MPEG entra em uma única unidade de compilação. O host abre os recursos
+ * e carregar() alimenta o decodificador, inclusive em instalações sem acesso direto aos arquivos. */
 #define PLM_NO_STDIO
 #define PL_MPEG_IMPLEMENTATION
 #include "pl_mpeg.h"
@@ -78,6 +80,8 @@ static int b64(int c)
 }
 
 /* Uma linha de base64 em bytes; devolve quantos. */
+/* videos.py codifica blocos independentes. O acumulador recomeça em cada linha, portanto uma
+ * quebra no meio de um quarteto base64 perderia bits entre duas chamadas. */
 static size_t linha_bytes(const char *s, uint8_t *out)
 {
     size_t n = 0;
@@ -95,6 +99,8 @@ static size_t linha_bytes(const char *s, uint8_t *out)
     return n;
 }
 
+/* O fim do arquivo de entrada pode preceder o último quadro. Sinalize o fim ao buffer e deixe
+ * passo() drenar o vídeo antes de devolver o controle ao jogo. */
 /* --- o video, lido aos poucos ------------------------------------------ */
 static void carregar(plm_buffer_t *self, void *user)
 {
@@ -151,6 +157,7 @@ static void abrir_som(void)
         usado += n;
     }
     fclose(f);
+    /* Uma amostra estéreo ocupa quatro bytes (dois canais de 16 bits). A API recebe pares de amostras. */
     if (usado >= 4) som = host->sound_add(host, (const int16_t *)pcm, usado / 4, 2, rate);
     free(pcm); /* sound_add copia */
 }
@@ -167,6 +174,8 @@ static void fechar(void)
 }
 
 /* --- desenhar ---------------------------------------------------------- */
+/* O salto entre as duas páginas deve coincidir com o V local usado em quadrado().
+ * As linhas 240 a 255 ficam fora das duas faixas desenhadas. */
 static uint16_t *texel(uint16_t *banco, int x, int y)
 {
     int by = y < CIMA ? y : 256 + (y - CIMA);
@@ -184,6 +193,8 @@ static void copiar(plm_frame_t *q)
     uint16_t *banco = SoftGpu_Bank(BANCO);
     int x, y, ox = 0, oy = 0;
     if (!banco) return;
+    /* A largura do plano inclui o alinhamento interno de PL_MPEG. O quadro visível usa w por h
+     * e cada amostra de cor cobre um bloco de 2 por 2 pixels de luminância. */
     for (y = 0; y < h; y++) {
         const uint8_t *py = q->y.data + (size_t)y * q->y.width;
         const uint8_t *pr = q->cr.data + (size_t)(y >> 1) * q->cr.width;
@@ -212,6 +223,8 @@ static void limpar_banco(void)
     }
 }
 
+/* Projete as duas bordas a partir da dimensão total. Somar larguras arredondadas de cada
+ * faixa deixaria frestas entre polígonos nas resoluções em que a escala é fracionária. */
 static void quadrado(GsOT *ot, int tx, int ty, int tw, int th)
 {
     POLY_FT4 q;
@@ -256,6 +269,8 @@ static void desenhar(void)
 }
 
 /* --- o fluxo do jogo ---------------------------------------------------- */
+/* Fim natural, salto e desativação convergem aqui. Os dois indicadores também pertencem ao jogo
+ * e precisam voltar ao estado que permite à interface avançar. */
 static void terminar(void)
 {
     ativo = 0;
@@ -265,6 +280,8 @@ static void terminar(void)
     D_8009B318 &= 0x7F;
 }
 
+/* Intercepte só a abertura. Até validar o cabeçalho ainda é possível encaminhar a solicitação
+ * original sem liberar as texturas que já ocupam o banco. */
 static void play(s32 index)
 {
     plm_frame_t *q;
@@ -276,6 +293,7 @@ static void play(s32 index)
     File_WaitForTransfers();
     buffer = plm_buffer_create_with_capacity(PLM_BUFFER_DEFAULT_SIZE);
     plm_buffer_set_load_callback(buffer, carregar, NULL);
+    /* O segundo argumento transfere a posse do buffer ao decodificador. fechar() destrói ambos. */
     video = plm_video_create_with_buffer(buffer, 1);
     if (!video || !plm_video_has_header(video)) {
         SpritesWa_Log("sprites-wa: %s nao e um video MPEG-1; tocando o original", VIDEO);
@@ -313,6 +331,8 @@ static void play(s32 index)
               som >= 0 ? ", com som" : "", BANCO);
 }
 
+/* O relógio começa no primeiro passo que pode tocar áudio. Um quadro do jogo pode avançar
+ * vários quadros MPEG, mas a quantidade de decodificações por passo é limitada. */
 static void passo(void)
 {
     uint64_t agora;
@@ -344,6 +364,8 @@ static void passo(void)
     if (quadros > 10 && (gInput_wPad1Pressed[0] & START)) terminar();
 }
 
+/* Os hooks têm responsabilidades distintas. play() inicia a sessão e passo() recebe as chamadas
+ * por quadro, inclusive durante filmes do jogo que precisam seguir o caminho original. */
 void Abertura_Init(const MemoriesModHost *from)
 {
     host = from;

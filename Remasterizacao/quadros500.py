@@ -5,6 +5,8 @@ import os
 import numpy as np
 from PIL import Image
 
+# Receba as linhas escritas por montar.escrever_personagens(). Agrupe por efeito e corpo antes
+# de procurar os quadros parado, de piscada e de fala que podem ser combinados.
 def combinar(pasta,linhas,imagens,querem):
     grupos=defaultdict(dict)
     for linha in linhas:
@@ -26,6 +28,8 @@ def combinar(pasta,linhas,imagens,querem):
             piscar=abrir(b)
             if base.shape!=piscar.shape or p[5:9]!=b[5:9]:
                 continue
+            # Use a diferença de todos os canais RGBA para delimitar a piscada. A posição do recorte e
+            # as dimensões da imagem precisam coincidir com a referência parada.
             olhos=np.any(piscar!=base,axis=2)
             for f in grupo['F']:
                 fala=abrir(f)
@@ -38,6 +42,8 @@ def combinar(pasta,linhas,imagens,querem):
                 dentro='simultaneas/'+ '_'.join([p[0],p[1],b[2],f[3]])+'.png'
                 destino=Path(pasta)/dentro
                 destino.parent.mkdir(exist_ok=True)
+                # O tipo C representa uma combinação já resolvida. O leitor C procura primeiro a chave exata
+                # de quatro números, antes de recorrer a uma pose com apenas um movimento.
                 novo=p[:2]+[b[2],f[3],'C']+p[5:9]+['textures/personagens_inteiros/'+dentro]
                 fala[olhos]=piscar[olhos]
                 if not destino.exists() or not np.array_equal(fala,abrir(novo)):
@@ -46,6 +52,8 @@ def combinar(pasta,linhas,imagens,querem):
                 querem.add(os.path.normcase(str(destino)))
                 imagens.append(dentro)
 
+# O bloco executável reproduz uma etapa histórica da revisão 500 com recursos locais.
+# O fluxo normal importa apenas combinar() e dispensa esse ambiente de produção.
 if __name__=='__main__':
     from cobertura import *
     import shutil

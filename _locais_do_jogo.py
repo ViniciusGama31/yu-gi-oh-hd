@@ -59,6 +59,8 @@ import struct
 import sys
 import zlib
 
+# Os deslocamentos nos arquivos usam bytes. Uma coluna ocupa dezesseis setores úteis,
+# ou 64 palavras por linha × 256 linhas × dois bytes por palavra.
 SECTOR = 2048
 COLUMN = 16 * SECTOR  # 16 tiles of 64x16 words: one 64-word column of 256 rows
 WA = "WA_MRG.MRG"
@@ -117,6 +119,8 @@ def read_palette(data: bytes, offset: int, entries: int) -> list[int]:
     return list(struct.unpack_from(f"<{entries}H", data, offset))
 
 
+# Uma folha pode ser lida pelo jogo com várias profundidades de cor e paletas. A coluna
+# opcional restringe uma interpretação ao trecho em que a leitura foi observada.
 class Sheet:
     """An image phase streamed through the GPU path: `sectors` tiles from
     `base` in `archive`, the first at VRAM (x, y). `variants` are the
@@ -147,6 +151,8 @@ class Sheet:
         return [(bpp, clut) for bpp, clut, at in self.variants if at is None or at == column]
 
 
+# extrair.Locais herda as definições dos recursos e substitui image() para adiar a escrita.
+# Ao adicionar uma família, confira também o caminho que coleta pedidos no extrator do HD.
 class Extractor:
     def __init__(self, data_dir: str, out: str) -> None:
         self.data_dir = data_dir
@@ -238,6 +244,8 @@ class Extractor:
                                stride=int(values["stride"]) if "stride" in values else None, row_offsets=rowofs,
                                crop=crop)
 
+    # As capturas referenciam posições no disco. Converta os endereços para deslocamentos dentro
+    # do arquivo correspondente antes de procurar qual folha cobre a região.
     def variants(self, listing: str) -> int:
         """Every reading (depth, palette) a MEMORIES_DUMP_TEXTURES run made of
         a sheet's words joins that sheet's variants."""
@@ -274,6 +282,8 @@ class Extractor:
             if sheet.group:
                 groups.setdefault(sheet.group, []).append(sheet)
         for members in groups.values():
+            # A paleta local acompanha o início de cada registro do grupo. Uma paleta externa conserva
+            # seu endereço absoluto, codificado aqui com sinal negativo para distinguir os dois casos.
             readings: set[tuple[int, int, int | None]] = set()
             for sheet in members:
                 for bpp, clut, column in sheet.variants:
@@ -433,6 +443,8 @@ class Extractor:
                                          f"story picture {mode}-{index} (image id 0x{mode:x}{index // 10:x}{index % 10:x})",
                                          [(8, palette)], f"scenes-m{mode}"))
 
+    # O ponto de saída das folhas é compartilhado pelo extrator independente e pelo criador HD.
+    # Preserve a identificação de coluna mesmo quando as colunas têm a mesma paleta.
     def emit_sheets(self) -> None:
         for sheet in self.sheets:
             columns = (sheet.sectors + 15) // 16

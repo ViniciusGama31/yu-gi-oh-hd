@@ -14,6 +14,8 @@ RECORTADAS = os.path.join(AQUI, "recortadas")
 PECAS = os.path.join(AQUI, "pecas_do_disco")
 
 
+# Este é o ponto de tradução entre o identificador relativo do índice e o arquivo editável.
+# Mudar o diretório físico de uma família não exige mudar as chaves das montagens.
 def editavel(rel: str) -> str:
     """Onde fica o arquivo editavel de uma imagem do indice."""
     if rel.startswith(("sheets/", "scenes/")):
@@ -34,6 +36,8 @@ def _diretorio_fonte() -> str:
     return os.path.abspath(locais[0])
 
 
+# A configuração é lida no carregamento do módulo. Defina as variáveis de ambiente antes de
+# abrir o editor ou iniciar a extração, pois os módulos consumidores reutilizam estes caminhos.
 REPO = _diretorio_fonte()
 DISCO_USA = os.environ.get("YFM_USA_BIN") or os.path.join(REPO, "game", "Yu-Gi-Oh! Forbidden Memories (USA).bin")
 COPIA_DO_JOGO = os.path.join(AQUI, "build", "preview", "mods", "yu-gi-oh-hd")
@@ -54,6 +58,8 @@ def precisa(*modulos: str) -> None:
         subprocess.call([sys.executable, "-m", "pip", "install", *faltam])
 
 
+# A normalização deve produzir o mesmo valor que extrair.digest_limpo. Preserve as dimensões
+# na entrada para distinguir buffers idênticos interpretados com larguras diferentes.
 def hash_arquivo(caminho: str) -> str:
     """Hash dos PIXELS (nao dos bytes): salvar de novo sem mudar nada nao conta como edicao."""
     import numpy as np
@@ -74,6 +80,8 @@ CACHE = os.path.join(AQUI, ".hashes.json")
 _cache: dict | None = None
 
 
+# O cache só acelera comparações. Se o arquivo estiver ausente ou ilegível, a próxima consulta
+# pode reconstruir as entradas diretamente a partir dos PNGs.
 def _carregar() -> dict:
     global _cache
     if _cache is None:
@@ -90,6 +98,8 @@ def lembrar(caminho: str, h: str) -> None:
     _carregar()[os.path.relpath(caminho, AQUI)] = [st.st_mtime, st.st_size, h]
 
 
+# Data e tamanho são uma heurística local. Se outra ferramenta substituir os pixels preservando
+# ambos, use hash_arquivo() para conferir o conteúdo sem reutilizar o resultado anterior.
 def hash_rapido(caminho: str) -> str:
     c = _carregar()
     k = os.path.relpath(caminho, AQUI)

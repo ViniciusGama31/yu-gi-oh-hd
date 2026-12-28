@@ -70,6 +70,8 @@ def _baixar_roda() -> None:
     zipfile.ZipFile(io.BytesIO(dados)).extractall(FERRAMENTAS)
 
 
+# A primeira execução pode obter o FFmpeg pela rede. Quem já dispõe do executável pode passar
+# seu caminho a extrair() ou preparar() e dispensar a descoberta automática.
 def ffmpeg() -> str:
     import shutil as sh
     exe = _achar_no_pacote()
@@ -92,6 +94,8 @@ def ffmpeg() -> str:
     return exe
 
 
+# Nesta leitura, preserve os setores físicos da faixa de vídeo para o demultiplexador psxstr.
+# O caminho de extração de texturas em extrair.py trabalha só com os dados úteis do setor.
 class Disco:
     def __init__(self, caminho: str) -> None:
         self.f = open(caminho, "rb")
@@ -141,6 +145,8 @@ class Disco:
                 setores -= n
 
 
+# O leitor em abertura.c reinicia a decodificação de base64 em cada linha. Blocos de 57 bytes
+# produzem 76 caracteres sem partir quartetos entre duas leituras de fgets.
 def _base64_em_linhas(dados_arq: str, saida: str, cabecalho: str) -> None:
     import base64
     tmp = saida + ".tmp"
@@ -166,6 +172,8 @@ def preparar(exe: str | None = None, forcar: bool = False) -> bool:
     aud = os.path.join(DESTINO, "MOVIE.audio.txt")
     if not os.path.isfile(mp4):
         return False
+    # Considere a versão do preparo e a data dos dois fluxos. Uma mudança no formato de saída
+    # exige atualizar VERSAO_PREPARO mesmo que o arquivo de entrada permaneça idêntico.
     def versao_ok() -> bool:
         try:
             with open(vid, encoding="ascii") as f:
@@ -180,6 +188,8 @@ def preparar(exe: str | None = None, forcar: bool = False) -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         m1v = os.path.join(tmp, "v.m1v")
         raw = os.path.join(tmp, "a.raw")
+        # O decodificador nativo recebe vídeo MPEG-1 elementar e PCM estéreo em arquivos separados.
+        # A taxa de quadros e a resolução precisam caber na rotina de exibição de abertura.c.
         r = subprocess.call([exe, "-hide_banner", "-loglevel", "error", "-y", "-i", mp4, "-an",
                              "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,"
                                     "fps=30",
@@ -214,6 +224,8 @@ def achar_bin(dado: str | None = None) -> str | None:
     return cands[0] if cands else None
 
 
+# A descoberta por diretório usa o sistema de arquivos do disco. A posição conhecida é uma
+# alternativa específica da edição americana usada pelo projeto.
 def extrair(destino: str, bin_: str | None = None, exe: str | None = None) -> bool:
     """O MOVIE.STR do disco convertido para MP4 em `destino`. True se deu certo."""
     caminho_bin = achar_bin(bin_)
@@ -249,6 +261,8 @@ def main() -> int:
     exe = ffmpeg()
     os.makedirs(DESTINO, exist_ok=True)
     final = os.path.join(DESTINO, "MOVIE.mp4")
+    # A primeira extração cria uma referência para restauração. A opção --refazer também permite
+    # substituir o MP4 de trabalho, que pode conter uma edição do usuário.
     if not os.path.isfile(ORIGINAL) or args.refazer:   # a original fica guardada (o editor mostra e restaura)
         if not extrair(ORIGINAL, args.bin, exe):
             return 1

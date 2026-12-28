@@ -57,6 +57,8 @@ static const int pagina_x[PAGINAS] = {0x100, 0x200, 0x300};
 #define LARGURA_VRAM 1024
 #define DONO 0x50480D01u /* as imagens deste mod no pacote (TexturePack_BankSprites*) */
 
+/* Uma pose descreve o que o editor exportou e o que o renderizador conseguiu registrar.
+ * A geometria sobrevive à expulsão do banco. A chave e a posição UV só valem após registrar(). */
 typedef struct {
     int efeito, corpo, olhos, boca;
     char tipo;          /* P parado, B piscada, F fala */
@@ -145,6 +147,8 @@ static void reservar_pose(Pose *p)
         if (!residentes[i] || residentes[i] == p) { n = i; break; }
         if (residentes[i]->uso < residentes[n]->uso) n = i;
     }
+    /* A entrada removida pode voltar em outra animação. Invalide sua residência antes de devolver
+     * a mesma página para que por() faça novo registro quando ela reaparecer. */
     antes = residentes[n];
     if (antes) {
         antes->posta = 0;
@@ -158,6 +162,8 @@ static void reservar_pose(Pose *p)
     p->u = p->v = 0;
 }
 
+/* Libere primeiro os vínculos que apontam para poses. ler_indice() pode realocar o vetor
+ * e qualquer ponteiro guardado em residentes ficaria inválido. */
 static void soltar_personagens(void)
 {
     int i;
@@ -185,6 +191,8 @@ static int banco_da(int qual) { return (qual == 1 && BANCO == 27 && SoftGpu_Bank
 static int pagina_ini(int qual) { return (banco_da(1) != BANCO) ? 0 : (qual ? 2 : 0); }
 static int pagina_fim(int qual) { return (banco_da(1) != BANCO) ? PAGINAS : (qual ? PAGINAS : 2); }
 
+/* Contrato com montar.escrever_personagens e Remasterizacao/quadros500.py. Os quatro números
+ * iniciais localizam a animação. Depois do tipo e do retângulo, o resto da linha é o caminho. */
 static void ler_indice(void)
 {
     char linha[1024], caminho[1100];
@@ -255,6 +263,8 @@ static int n_linha_sig;
 static uint16_t linha_vram[8];
 static int n_linha_vram, linha_vx, linha_vy;
 
+/* Mantenha a ordem dos campos de montar.escrever_pecas. O primeiro banco identifica o objeto
+ * do jogo, enquanto o banco opcional indica onde registrar sua imagem substituta. */
 static void ler_pecas(void)
 {
     char linha[1024], caminho[1100];
@@ -410,6 +420,8 @@ static int em_conversa(void)
     return 0;
 }
 
+/* O quadro é um deslocamento a partir do banco de origem. Telas diferentes reutilizam endereços,
+ * por isso os registros mais específicos também confrontam a assinatura e a VRAM. */
 static Peca *achar_peca(DisplayObject *o)
 {
     u32 banco = (u32)o->field_54.word;
@@ -522,6 +534,8 @@ static Pose *achar(int efeito, int c, int o, int b)
         if (p->olhos == o) olhos_conhecidos = 1;
         if (p->boca == b) boca_conhecida = 1;
     }
+    /* Cada remapeamento deve terminar em uma combinação canônica. Uma referência circular na tabela
+     * reentraria em achar() indefinidamente. */
     for (i = 0; i < (int)(sizeof(vazias)/sizeof(vazias[0])); ++i) {
         const int *v = vazias[i];
         if (v[0] == efeito && v[1] == c && v[2] == o && v[3] == b)
@@ -531,6 +545,8 @@ static Pose *achar(int efeito, int c, int o, int b)
      * ou com uma que elas nao tem): e outra animacao do personagem, que o jogo usa em outro lugar.
      * Essa fica com o desenho do jogo, em vez de mostrar a imagem de uma pose que nao e ela. */
     if (!parado || !olhos_conhecidos || !boca_conhecida) return NULL;
+    /* Se o par exato não existe mas as duas camadas são conhecidas, a fala tem precedência sobre
+     * a piscada. Os quadros simultâneos gerados pelo editor vencem na busca exata acima. */
     if (b != parado->boca) {
         for (i = 0; i < n_poses; i++) {
             Pose *p = &poses[i];
@@ -603,6 +619,8 @@ static int registrar(Pose *p)
         p->banco_real = b;
     }
     px = pagina_x[p->pagina];
+    /* O dono afeta os registros criados em seguida no port. Restaure o valor padrão antes de testar
+     * o retorno para não atribuir as próximas imagens de outro componente a este mod. */
     TexturePack_BankSpritesUseOwner(p->slot >= 0 ? DONO_SLOT + p->slot : (p->peca ? DONO_PECA : DONO));
     entrada = TexturePack_AddBankSpriteCrop(p->banco_real, px, p->py, 2, 0, 0, p->u, p->v, p->tw, p->th, p->arquivo, 0, 0, 0, 0);
     TexturePack_BankSpritesUseOwner(0);
@@ -621,6 +639,8 @@ static int registrar(Pose *p)
         SpritesWa_Log("sprites-wa: carregou %s (%dx%d) no banco %d pagina %d u %d v %d %dx%d", nome ? nome + 1 : p->arquivo,
                       W, H, p->banco_real, p->pagina, p->u, p->v, p->w, p->h);
     }
+    /* A entrada conserva o PNG completo para o port. A cópia de 15 bits da janela UV usa o centro
+     * de cada texel e reserva o valor zero para transparência. */
     for (y = 0; y < p->th; y++) {
         int sy = (y * 2 + 1) * H / (p->th * 2);
         uint16_t *linha = banco + (size_t)(p->py + p->v + y) * LARGURA_VRAM + px + p->u;
@@ -662,6 +682,8 @@ static void desenhar(DisplayObject *o, Pose *p, GsOT *ot, s32 depth)
     int x = (s16)o->xy.s.x, y = (s16)o->xy.s.y;
     int x0 = p->x, x1 = p->x + p->w, y0 = p->y, y1 = p->y + p->h;
     int px = pagina_x[p->pagina], espelho = (attr & 0x800000) != 0, b = p->banco_real;
+    /* O espelho inverte tanto o retângulo em torno da origem do objeto quanto os UV abaixo.
+     * Inverter apenas a textura deslocaria peças que têm uma margem lateral assimétrica. */
     if (espelho) {
         x0 = -(p->x + p->w);
         x1 = -p->x;
@@ -711,6 +733,8 @@ static void desenhar(DisplayObject *o, Pose *p, GsOT *ot, s32 depth)
     GsSortPoly(&q, ot, (u16)depth);
 }
 
+/* Este hook recebe todos os sprites. Primeiro reconhece as peças de menu, depois as poses
+ * de conversa. Sem substituição, o fluxo segue para a chamada original no rótulo jogo. */
 static void render(DisplayObject *o, GsOT *ot, s32 depth)
 {
     u32 eu = (u32)(uintptr_t)o;
@@ -774,6 +798,8 @@ static void render(DisplayObject *o, GsOT *ot, s32 depth)
                 for (coluna = 0; coluna < 3; coluna++) {
                     if ((u32)(uintptr_t)m->grid[linha][coluna] != eu) continue;
                     {
+                        /* Uma linha agrupa corpo, olhos e boca. Só a coluna do corpo emite o desenho composto.
+                         * A validação da pose e de suas camadas deve ser igual nas três chamadas. */
                         s32 g[3] = {(s32)(uintptr_t)m->grid[linha][0], (s32)(uintptr_t)m->grid[linha][1], (s32)(uintptr_t)m->grid[linha][2]};
                         DisplayObject *corpo = (DisplayObject *)(uintptr_t)(u32)g[0];
                         Pose *p;
@@ -807,6 +833,8 @@ void Personagens_Soltar(void)
     soltar_tudo();
 }
 
+/* Reaplicar relê os índices do pacote. O reset do jogo em recomecar() só invalida a residência
+ * das imagens, preservando as descrições já lidas. */
 static void aplicado(int on)
 {
     if (!on) Abertura_Desligado();
@@ -823,6 +851,8 @@ static void recomecar(void)
     soltar_tudo();
 }
 
+/* Ponto de entrada para os dois arquivos C. Falha no hook de desenho deixa disponíveis as
+ * substituições de textura do manifesto, que o port carrega por conta própria. */
 int MemoriesModInit(const MemoriesModHost *from, MemoriesMod *mod)
 {
     host = from;
